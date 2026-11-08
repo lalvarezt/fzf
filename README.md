@@ -1,3 +1,17 @@
+## Personal fork disclaimer
+
+> [!WARNING]
+> **This is a personal project, provided as-is.**
+>
+> I maintain this fork for my own use. Expect rough edges and changes driven by
+> my needs, with no guarantees of stability, maintenance, or support.
+>
+> Most of the changes in this fork were developed with AI assistance.
+
+This fork builds on [fzf](https://github.com/junegunn/fzf) by
+[Junegunn Choi](https://github.com/junegunn) and the
+[fzf contributors](https://github.com/junegunn/fzf/graphs/contributors).
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/junegunn/i/master/fzf-color.png" alt="fzf - a command-line fuzzy finder">
   <a href="https://github.com/junegunn/fzf/actions"><img src="https://github.com/junegunn/fzf/actions/workflows/linux.yml/badge.svg?branch=master" alt="Build Status"></a>
