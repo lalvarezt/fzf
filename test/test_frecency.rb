@@ -4,6 +4,54 @@ require_relative 'lib/common'
 
 # Frecency behavior through the terminal and across invocations.
 class TestFrecency < TestInteractive
+  def test_repeated_query_cancellation
+    Dir.mktmpdir('fzf-frecency') do |dir|
+      options = ['--frecency', "--frecency-file=#{dir}/history.gob", '--bind=2:cancel']
+      tmux.send_keys "seq 10 | #{fzf(*options)}", :Enter
+
+      tmux.until { |lines| assert_equal '  10/10', lines[-2] }
+      5.times do
+        tmux.send_keys '123'
+        tmux.until do |lines|
+          assert_equal '> 3', lines[-1]
+          assert_equal '  1/10', lines[-2]
+        end
+        tmux.send_keys 2
+        tmux.until do |lines|
+          assert_equal '>', lines[-1]
+          assert_equal '  10/10', lines[-2]
+        end
+      end
+      tmux.send_keys 'C-c'
+
+      assert_empty fzf_output
+    end
+  end
+
+  def test_info_command_and_preview_after_frecency_adjustment
+    Dir.mktmpdir('fzf-frecency') do |dir|
+      writelines(%w[file-a file-b])
+      options = ['--frecency', "--frecency-file=#{dir}/history.gob", '--query=file',
+                 "--preview 'echo [{fzf:action}/{fzf:prompt}/{q}]'",
+                 "--bind 'ctrl-b:frecency-entry-buff+preview(echo {fzf:action})'",
+                 "--bind 'ctrl-i:change-info-command(echo ranked: $FZF_INFO)+change-prompt(rank> )'"]
+      tmux.send_keys "cat #{tempname} | #{fzf(*options)}", :Enter
+
+      tmux.until { |lines| assert lines.any_include?('[start/> /file]') }
+      tmux.send_keys 'C-b'
+
+      tmux.until { |lines| assert lines.any_include?('frecency-entry-buff') }
+      tmux.send_keys 'C-i', 'a'
+      tmux.until do |lines|
+        assert lines.any_include?('[char/rank> /filea]')
+        assert lines.any_include?('ranked: 1/2')
+      end
+      tmux.send_keys 'C-c'
+
+      assert_empty fzf_output
+    end
+  end
+
   def test_manual_adjustments_refresh_ranking_and_survive_abort
     Dir.mktmpdir('fzf-frecency') do |dir|
       database = "--frecency-file=#{dir}/history.gob"

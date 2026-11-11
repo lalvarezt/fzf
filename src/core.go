@@ -302,8 +302,10 @@ func Run(opts *Options) (int, error) {
 		pattern := BuildPattern(cache, patternCache,
 			opts.Fuzzy, opts.FuzzyAlgo, opts.Extended, opts.Case, opts.Normalize, forward, withPos,
 			opts.Filter == nil, nth, opts.Delimiter, inputRevision, runes, denylistCopy, headerLines)
-		// Inject frecency DB reference
-		pattern.frecencyDB = frecencyDB
+		// Cached patterns may still be in use by the matcher.
+		if pattern.frecencyDB != frecencyDB {
+			pattern.frecencyDB = frecencyDB
+		}
 		return pattern
 	}
 	matcher := NewMatcher(cache, patternBuilder, sort, opts.Tac, eventBox, inputRevision, opts.Threads)

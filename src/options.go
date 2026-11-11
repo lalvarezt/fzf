@@ -595,40 +595,40 @@ type walkerOpts struct {
 
 // Options stores the values of command-line options
 type Options struct {
-	Input             chan string
-	Output            chan string
-	NoWinpty          bool
-	Tmux              *tmuxOptions
-	ForceTtyIn        bool
-	ProxyScript       string
-	Bash              bool
-	Zsh               bool
-	Fish              bool
-	Nushell           bool
-	Man               bool
-	Fuzzy             bool
-	FuzzyAlgo         algo.Algo
-	Scheme            string
-	Extended          bool
-	Phony             bool
-	Inputless         bool
-	Case              Case
-	Normalize         bool
-	Nth               []Range
-	FreezeLeft        int
-	FreezeRight       int
-	WithNth           func(Delimiter) func([]Token, int32) string
-	WithNthExpr       string
-	AcceptNth         func(Delimiter) func([]Token, int32) string
-	Delimiter         Delimiter
-	Sort              int
-	Raw               bool
-	Track             trackOption
-	IdNth             []Range
-	Tac               bool
-	Tail              int
-	Criteria          []criterion
-	Multi             int
+	Input                  chan string
+	Output                 chan string
+	NoWinpty               bool
+	Tmux                   *tmuxOptions
+	ForceTtyIn             bool
+	ProxyScript            string
+	Bash                   bool
+	Zsh                    bool
+	Fish                   bool
+	Nushell                bool
+	Man                    bool
+	Fuzzy                  bool
+	FuzzyAlgo              algo.Algo
+	Scheme                 string
+	Extended               bool
+	Phony                  bool
+	Inputless              bool
+	Case                   Case
+	Normalize              bool
+	Nth                    []Range
+	FreezeLeft             int
+	FreezeRight            int
+	WithNth                func(Delimiter) func([]Token, int32) string
+	WithNthExpr            string
+	AcceptNth              func(Delimiter) func([]Token, int32) string
+	Delimiter              Delimiter
+	Sort                   int
+	Raw                    bool
+	Track                  trackOption
+	IdNth                  []Range
+	Tac                    bool
+	Tail                   int
+	Criteria               []criterion
+	Multi                  int
 	Ansi                   bool
 	Frecency               bool
 	FrecencyFile           string
@@ -638,92 +638,92 @@ type Options struct {
 	FrecencyMomentumWindow time.Duration
 	FrecencyMomentumBoost  float64
 	Mouse                  bool
-	BaseTheme         *tui.ColorTheme
-	Theme             *tui.ColorTheme
-	Black             bool
-	Bold              bool
-	Height            heightSpec
-	MinHeight         int
-	Layout            layoutType
-	Cycle             bool
-	Wrap              bool
-	WrapWord          bool
-	WrapSign          *string
-	PreviewWrapSign   *string
-	MultiLine         bool
-	CursorLine        bool
-	KeepRight         bool
-	Hscroll           bool
-	HscrollOff        int
-	ScrollOff         int
-	FileWord          bool
-	InfoStyle         infoStyle
-	InfoPrefix        string
-	InfoCommand       string
-	Ghost             string
-	Separator         *string
-	JumpLabels        string
-	Prompt            string
-	Gutter            *string
-	GutterRaw         *string
-	Pointer           *string
-	Marker            *string
-	MarkerMulti       *[3]string
-	Query             string
-	Select1           bool
-	Exit0             bool
-	Filter            *string
-	ToggleSort        bool
-	Expect            map[tui.Event]string
-	Keymap            map[tui.Event][]*action
-	Preview           previewOpts
-	PrintQuery        bool
-	ReadZero          bool
-	Printer           func(string)
-	PrintSep          string
-	Sync              bool
-	History           *History
-	Header            []string
-	HeaderLines       int
-	HeaderFirst       bool
-	Footer            []string
-	Gap               int
-	GapLine           *string
-	Ellipsis          *string
-	Scrollbar         *string
-	Margin            [4]sizeSpec
-	Padding           [4]sizeSpec
-	BorderShape       tui.BorderShape
-	ListBorderShape   tui.BorderShape
-	InputBorderShape  tui.BorderShape
-	HeaderBorderShape tui.BorderShape
-	HeaderLinesShape  tui.BorderShape
-	FooterBorderShape tui.BorderShape
-	InputLabel        labelOpts
-	HeaderLabel       labelOpts
-	FooterLabel       labelOpts
-	BorderLabel       labelOpts
-	ListLabel         labelOpts
-	PreviewLabel      labelOpts
-	Unicode           bool
-	Ambidouble        bool
-	Tabstop           int
-	WithShell         string
-	ListenAddr        *listenAddress
-	Unsafe            bool
-	ClearOnExit       bool
-	WalkerOpts        walkerOpts
-	WalkerRoot        []string
-	WalkerSkip        []string
-	Version           bool
-	Help              bool
-	Threads           int
-	Bench             time.Duration
-	CPUProfile        string
-	MEMProfile        string
-	BlockProfile      string
-	MutexProfile      string
-	TtyDefault        string
+	BaseTheme              *tui.ColorTheme
+	Theme                  *tui.ColorTheme
+	Black                  bool
+	Bold                   bool
+	Height                 heightSpec
+	MinHeight              int
+	Layout                 layoutType
+	Cycle                  bool
+	Wrap                   bool
+	WrapWord               bool
+	WrapSign               *string
+	PreviewWrapSign        *string
+	MultiLine              bool
+	CursorLine             bool
+	KeepRight              bool
+	Hscroll                bool
+	HscrollOff             int
+	ScrollOff              int
+	FileWord               bool
+	InfoStyle              infoStyle
+	InfoPrefix             string
+	InfoCommand            string
+	Ghost                  string
+	Separator              *string
+	JumpLabels             string
+	Prompt                 string
+	Gutter                 *string
+	GutterRaw              *string
+	Pointer                *string
+	Marker                 *string
+	MarkerMulti            *[3]string
+	Query                  string
+	Select1                bool
+	Exit0                  bool
+	Filter                 *string
+	ToggleSort             bool
+	Expect                 map[tui.Event]string
+	Keymap                 map[tui.Event][]*action
+	Preview                previewOpts
+	PrintQuery             bool
+	ReadZero               bool
+	Printer                func(string)
+	PrintSep               string
+	Sync                   bool
+	History                *History
+	Header                 []string
+	HeaderLines            int
+	HeaderFirst            bool
+	Footer                 []string
+	Gap                    int
+	GapLine                *string
+	Ellipsis               *string
+	Scrollbar              *string
+	Margin                 [4]sizeSpec
+	Padding                [4]sizeSpec
+	BorderShape            tui.BorderShape
+	ListBorderShape        tui.BorderShape
+	InputBorderShape       tui.BorderShape
+	HeaderBorderShape      tui.BorderShape
+	HeaderLinesShape       tui.BorderShape
+	FooterBorderShape      tui.BorderShape
+	InputLabel             labelOpts
+	HeaderLabel            labelOpts
+	FooterLabel            labelOpts
+	BorderLabel            labelOpts
+	ListLabel              labelOpts
+	PreviewLabel           labelOpts
+	Unicode                bool
+	Ambidouble             bool
+	Tabstop                int
+	WithShell              string
+	ListenAddr             *listenAddress
+	Unsafe                 bool
+	ClearOnExit            bool
+	WalkerOpts             walkerOpts
+	WalkerRoot             []string
+	WalkerSkip             []string
+	Version                bool
+	Help                   bool
+	Threads                int
+	Bench                  time.Duration
+	CPUProfile             string
+	MEMProfile             string
+	BlockProfile           string
+	MutexProfile           string
+	TtyDefault             string
 }
 
 func filterNonEmpty(input []string) []string {
@@ -756,25 +756,25 @@ func defaultOptions() *Options {
 	}
 
 	return &Options{
-		Bash:         false,
-		Zsh:          false,
-		Fish:         false,
-		Nushell:      false,
-		Man:          false,
-		Fuzzy:        true,
-		FuzzyAlgo:    algo.FuzzyMatchV2,
-		Scheme:       "", // Unknown
-		Extended:     true,
-		Phony:        false,
-		Inputless:    false,
-		Case:         CaseSmart,
-		Normalize:    true,
-		Nth:          make([]Range, 0),
-		Delimiter:    Delimiter{},
-		Sort:         1000,
-		Track:        trackDisabled,
-		Tac:          false,
-		Criteria:     []criterion{}, // Unknown
+		Bash:                   false,
+		Zsh:                    false,
+		Fish:                   false,
+		Nushell:                false,
+		Man:                    false,
+		Fuzzy:                  true,
+		FuzzyAlgo:              algo.FuzzyMatchV2,
+		Scheme:                 "", // Unknown
+		Extended:               true,
+		Phony:                  false,
+		Inputless:              false,
+		Case:                   CaseSmart,
+		Normalize:              true,
+		Nth:                    make([]Range, 0),
+		Delimiter:              Delimiter{},
+		Sort:                   1000,
+		Track:                  trackDisabled,
+		Tac:                    false,
+		Criteria:               []criterion{}, // Unknown
 		Multi:                  0,
 		Ansi:                   false,
 		FrecencyScaleFactor:    3150.0,
@@ -783,66 +783,66 @@ func defaultOptions() *Options {
 		FrecencyMomentumBoost:  0.5,
 		Mouse:                  true,
 		Theme:                  theme,
-		BaseTheme:    baseTheme,
-		Black:        false,
-		Bold:         true,
-		MinHeight:    -10,
-		Layout:       layoutDefault,
-		Cycle:        false,
-		Wrap:         false,
-		WrapWord:     false,
-		MultiLine:    true,
-		KeepRight:    false,
-		Hscroll:      true,
-		HscrollOff:   10,
-		ScrollOff:    3,
-		FileWord:     false,
-		InfoStyle:    infoDefault,
-		Ghost:        "",
-		Separator:    nil,
-		JumpLabels:   defaultJumpLabels,
-		Prompt:       "> ",
-		Gutter:       nil,
-		GutterRaw:    nil,
-		Pointer:      nil,
-		Marker:       nil,
-		MarkerMulti:  nil,
-		Query:        "",
-		Select1:      false,
-		Exit0:        false,
-		Filter:       nil,
-		ToggleSort:   false,
-		Expect:       make(map[tui.Event]string),
-		Keymap:       make(map[tui.Event][]*action),
-		Preview:      defaultPreviewOpts(""),
-		PrintQuery:   false,
-		ReadZero:     false,
-		Printer:      func(str string) { fmt.Println(str) },
-		PrintSep:     "\n",
-		Sync:         false,
-		History:      nil,
-		Header:       make([]string, 0),
-		HeaderLines:  0,
-		HeaderFirst:  false,
-		Footer:       make([]string, 0),
-		Gap:          0,
-		Ellipsis:     nil,
-		Scrollbar:    nil,
-		Margin:       defaultMargin(),
-		Padding:      defaultMargin(),
-		Unicode:      true,
-		Ambidouble:   os.Getenv("RUNEWIDTH_EASTASIAN") == "1",
-		Tabstop:      8,
-		BorderLabel:  labelOpts{},
-		PreviewLabel: labelOpts{},
-		Unsafe:       false,
-		ClearOnExit:  true,
-		WalkerOpts:   walkerOpts{file: true, hidden: true, follow: true},
-		WalkerRoot:   []string{"."},
-		WalkerSkip:   []string{".git", "node_modules"},
-		TtyDefault:   tui.DefaultTtyDevice,
-		Help:         false,
-		Version:      false}
+		BaseTheme:              baseTheme,
+		Black:                  false,
+		Bold:                   true,
+		MinHeight:              -10,
+		Layout:                 layoutDefault,
+		Cycle:                  false,
+		Wrap:                   false,
+		WrapWord:               false,
+		MultiLine:              true,
+		KeepRight:              false,
+		Hscroll:                true,
+		HscrollOff:             10,
+		ScrollOff:              3,
+		FileWord:               false,
+		InfoStyle:              infoDefault,
+		Ghost:                  "",
+		Separator:              nil,
+		JumpLabels:             defaultJumpLabels,
+		Prompt:                 "> ",
+		Gutter:                 nil,
+		GutterRaw:              nil,
+		Pointer:                nil,
+		Marker:                 nil,
+		MarkerMulti:            nil,
+		Query:                  "",
+		Select1:                false,
+		Exit0:                  false,
+		Filter:                 nil,
+		ToggleSort:             false,
+		Expect:                 make(map[tui.Event]string),
+		Keymap:                 make(map[tui.Event][]*action),
+		Preview:                defaultPreviewOpts(""),
+		PrintQuery:             false,
+		ReadZero:               false,
+		Printer:                func(str string) { fmt.Println(str) },
+		PrintSep:               "\n",
+		Sync:                   false,
+		History:                nil,
+		Header:                 make([]string, 0),
+		HeaderLines:            0,
+		HeaderFirst:            false,
+		Footer:                 make([]string, 0),
+		Gap:                    0,
+		Ellipsis:               nil,
+		Scrollbar:              nil,
+		Margin:                 defaultMargin(),
+		Padding:                defaultMargin(),
+		Unicode:                true,
+		Ambidouble:             os.Getenv("RUNEWIDTH_EASTASIAN") == "1",
+		Tabstop:                8,
+		BorderLabel:            labelOpts{},
+		PreviewLabel:           labelOpts{},
+		Unsafe:                 false,
+		ClearOnExit:            true,
+		WalkerOpts:             walkerOpts{file: true, hidden: true, follow: true},
+		WalkerRoot:             []string{"."},
+		WalkerSkip:             []string{".git", "node_modules"},
+		TtyDefault:             tui.DefaultTtyDevice,
+		Help:                   false,
+		Version:                false}
 }
 
 func isDir(path string) bool {
@@ -1750,7 +1750,7 @@ const (
 
 func init() {
 	argActionRegexp = regexp.MustCompile(
-		`(?si)[:+](become|execute(?:-multi|-silent)?|reload(?:-sync)?|preview|(?:change|bg-transform|transform)-(?:query|prompt|(?:border|list|preview|input|header|footer)-label|header-lines|header|footer|search|with-nth|nth|pointer|ghost)|bg-transform|transform|change-(?:preview-window|preview|multi)|(?:re|un|toggle-)bind|pos|put|print|search|trigger)`)
+		`(?si)[:+](become|execute(?:-multi|-silent)?|reload(?:-sync)?|preview|(?:change|bg-transform|transform)-(?:query|prompt|(?:border|list|preview|input|header|footer)-label|header-lines|header|footer|search|with-nth|nth|pointer|ghost|info-command)|bg-transform|transform|change-(?:preview-window|preview|multi)|(?:re|un|toggle-)bind|pos|put|print|search|trigger)`)
 	splitRegexp = regexp.MustCompile("[,:]+")
 	actionNameRegexp = regexp.MustCompile("(?i)^[a-z-]+")
 }
@@ -2185,6 +2185,8 @@ func isExecuteAction(str string) actionType {
 		return actChangeHeaderLabel
 	case "change-footer-label":
 		return actChangeFooterLabel
+	case "change-info-command":
+		return actChangeInfoCommand
 	case "change-ghost":
 		return actChangeGhost
 	case "change-pointer":
@@ -2229,6 +2231,8 @@ func isExecuteAction(str string) actionType {
 		return actTransformHeaderLabel
 	case "transform-footer-label":
 		return actTransformFooterLabel
+	case "transform-info-command":
+		return actTransformInfoCommand
 	case "transform-footer":
 		return actTransformFooter
 	case "transform-header":
@@ -2263,6 +2267,8 @@ func isExecuteAction(str string) actionType {
 		return actBgTransformHeaderLabel
 	case "bg-transform-footer-label":
 		return actBgTransformFooterLabel
+	case "bg-transform-info-command":
+		return actBgTransformInfoCommand
 	case "bg-transform-footer":
 		return actBgTransformFooter
 	case "bg-transform-header":
