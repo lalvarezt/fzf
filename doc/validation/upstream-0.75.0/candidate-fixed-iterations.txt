@@ -1,0 +1,29 @@
+goos: linux
+goarch: amd64
+pkg: github.com/junegunn/fzf/src
+cpu: 13th Gen Intel(R) Core(TM) i7-1370P
+BenchmarkMatcherScanFrecencyUnicode                 	     128	   1890641 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicode                 	     128	   1868854 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicode                 	     128	   1860562 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicode-4               	     128	   1770692 ns/op	  495794 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicode-4               	     128	   1786468 ns/op	  495798 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicode-4               	     128	   1799767 ns/op	  495789 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold             	     128	   2265374 ns/op	  495785 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold             	     128	   2169812 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold             	     128	   2175847 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold-4           	     128	   2115491 ns/op	  495793 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold-4           	     128	   2126035 ns/op	  495789 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeCold-4           	     128	   2117907 ns/op	  495793 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel         	     128	   1849433 ns/op	  495785 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel         	     128	   1896431 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel         	     128	   1908898 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel-4       	     128	    551227 ns/op	  421355 B/op	     196 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel-4       	     128	    526972 ns/op	  420377 B/op	     196 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeParallel-4       	     128	    529212 ns/op	  421899 B/op	     196 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel     	     128	   2273689 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel     	     128	   2164227 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel     	     128	   2163497 ns/op	  495784 B/op	     155 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel-4   	     128	    614942 ns/op	  420572 B/op	     196 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel-4   	     128	    607311 ns/op	  421405 B/op	     196 allocs/op
+BenchmarkMatcherScanFrecencyUnicodeColdParallel-4   	     128	    612201 ns/op	  421038 B/op	     196 allocs/op
+PASS

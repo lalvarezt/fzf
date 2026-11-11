@@ -1,12 +1,15 @@
 # Upstream merge assessment
 
+The approved integration is complete. See the
+[0.75.0 validation report](merge-upstream-validation.md) for the result.
+
 Assessed on 2026-11-11. Recommendation: merge the pinned upstream 0.75.0
 revision after approval, preserve the fork implementation, and regenerate the
 action names from the combined enum. No functional tradeoff requiring removal
 of a fork improvement was found during static review.
 
-This is an assessment, not a validated merge. No merge was applied to the
-branch, index, or working tree. This report is the only tracked change.
+This document records the pre-merge assessment of the revisions below. Executed
+checks and the final integration are covered by the validation report.
 
 ## Pinned revisions
 

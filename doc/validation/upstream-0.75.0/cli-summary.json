@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "ascii",
+    "workers": 1,
+    "pairs": 16,
+    "baselineMs": 12.3736735,
+    "candidateMs": 12.1917945,
+    "pairedRatio": 0.9723326203181579,
+    "baselineRssKiB": 15070,
+    "candidateRssKiB": 14230,
+    "minRatio": 0.9254698346896153,
+    "maxRatio": 1.0712110391455103,
+    "baselineIqr": [
+      11.9210405,
+      12.688165
+    ],
+    "candidateIqr": [
+      11.958568,
+      12.4402765
+    ]
+  },
+  {
+    "mode": "unicode",
+    "workers": 1,
+    "pairs": 16,
+    "baselineMs": 16.8667535,
+    "candidateMs": 16.8611085,
+    "pairedRatio": 0.9874577726500816,
+    "baselineRssKiB": 17528,
+    "candidateRssKiB": 17578,
+    "minRatio": 0.32226923822363135,
+    "maxRatio": 1.2373074689775363,
+    "baselineIqr": [
+      16.54897725,
+      17.46438125
+    ],
+    "candidateIqr": [
+      16.49369875,
+      17.12128425
+    ]
+  },
+  {
+    "mode": "no-frecency",
+    "workers": 1,
+    "pairs": 16,
+    "baselineMs": 8.683726,
+    "candidateMs": 8.6842685,
+    "pairedRatio": 1.0007759405311378,
+    "baselineRssKiB": 12768,
+    "candidateRssKiB": 12686,
+    "minRatio": 0.9441982129181761,
+    "maxRatio": 1.0519875044543705,
+    "baselineIqr": [
+      8.61285325,
+      8.70823275
+    ],
+    "candidateIqr": [
+      8.55213,
+      8.7722365
+    ]
+  },
+  {
+    "mode": "ascii",
+    "workers": 4,
+    "pairs": 16,
+    "baselineMs": 12.2939185,
+    "candidateMs": 12.0771795,
+    "pairedRatio": 1.0042857796990603,
+    "baselineRssKiB": 15730,
+    "candidateRssKiB": 15542,
+    "minRatio": 0.8544554258555889,
+    "maxRatio": 1.0784684485342009,
+    "baselineIqr": [
+      11.79615375,
+      12.62273675
+    ],
+    "candidateIqr": [
+      11.866999,
+      12.48406475
+    ]
+  },
+  {
+    "mode": "unicode",
+    "workers": 4,
+    "pairs": 16,
+    "baselineMs": 17.1185015,
+    "candidateMs": 16.700225,
+    "pairedRatio": 0.9750165638745216,
+    "baselineRssKiB": 18014,
+    "candidateRssKiB": 18030,
+    "minRatio": 0.7576055460822011,
+    "maxRatio": 1.1627625641843309,
+    "baselineIqr": [
+      16.45209325,
+      17.6954845
+    ],
+    "candidateIqr": [
+      16.593121,
+      16.7458635
+    ]
+  },
+  {
+    "mode": "no-frecency",
+    "workers": 4,
+    "pairs": 16,
+    "baselineMs": 9.6028615,
+    "candidateMs": 9.44744,
+    "pairedRatio": 0.9820717857703075,
+    "baselineRssKiB": 14182,
+    "candidateRssKiB": 13310,
+    "minRatio": 0.9407318056893197,
+    "maxRatio": 1.023260132092939,
+    "baselineIqr": [
+      9.5233135,
+      9.75699775
+    ],
+    "candidateIqr": [
+      9.37569175,
+      9.65432375
+    ]
+  }
+]

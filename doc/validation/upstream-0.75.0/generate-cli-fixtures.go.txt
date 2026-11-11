@@ -1,0 +1,55 @@
+package main
+
+import (
+	"encoding/gob"
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+)
+
+type FrecencyEntry struct {
+	Frequency   uint32
+	LastAccess  int64
+	FirstAccess int64
+	PrevAccess  int64
+}
+
+func main() {
+	lastAccess := time.Now().Add(-24 * time.Hour).Unix()
+	metadata := fmt.Sprintf("{\"items\":8000,\"frequencyMod\":512,\"lastAccess\":%d,\"previousGapSeconds\":3000}\n", lastAccess)
+	if err := os.WriteFile(filepath.Join(os.Args[1], "cli-fixture.json"), []byte(metadata), 0o644); err != nil {
+		panic(err)
+	}
+	for _, mode := range []string{"ascii", "unicode"} {
+		entries := make(map[string]*FrecencyEntry, 8000)
+		input, err := os.Create(filepath.Join(os.Args[1], mode+"-input.txt"))
+		if err != nil {
+			panic(err)
+		}
+		for i := range 8000 {
+			text := fmt.Sprintf("dir-%03d/file-%05d-path.txt", i%128, i)
+			if mode == "unicode" {
+				text = fmt.Sprintf("dir-%03d/archivo-%05d-漢字-file.txt", i%128, i)
+			}
+			fmt.Fprintln(input, text)
+			entries[text] = &FrecencyEntry{
+				Frequency: uint32(i%512 + 1), LastAccess: lastAccess,
+				FirstAccess: lastAccess, PrevAccess: lastAccess - 3000,
+			}
+		}
+		if err := input.Close(); err != nil {
+			panic(err)
+		}
+		database, err := os.Create(filepath.Join(os.Args[1], mode+"-history.gob"))
+		if err != nil {
+			panic(err)
+		}
+		if err := gob.NewEncoder(database).Encode(entries); err != nil {
+			panic(err)
+		}
+		if err := database.Close(); err != nil {
+			panic(err)
+		}
+	}
+}

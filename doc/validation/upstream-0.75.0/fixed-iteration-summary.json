@@ -1,0 +1,378 @@
+[
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicode",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 1882056,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1854755,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1862504,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 1890641,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1868854,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1860562,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495784,
+    "candidateBytes": 495784,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicode-4",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 1819077,
+        "bytes": 495799,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1778574,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1788638,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 1770692,
+        "bytes": 495794,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1786468,
+        "bytes": 495798,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1799767,
+        "bytes": 495789,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495784,
+    "candidateBytes": 495794,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeCold",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 2132438,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2163214,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2167384,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 2265374,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2169812,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2175847,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495784,
+    "candidateBytes": 495784,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeCold-4",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 2117212,
+        "bytes": 495789,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2151871,
+        "bytes": 495804,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2124241,
+        "bytes": 495786,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 2115491,
+        "bytes": 495793,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2126035,
+        "bytes": 495789,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2117907,
+        "bytes": 495793,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495789,
+    "candidateBytes": 495793,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeParallel",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 1869677,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1879193,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1823639,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 1849433,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1896431,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 1908898,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495784,
+    "candidateBytes": 495784,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeParallel-4",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 541730,
+        "bytes": 422615,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 527489,
+        "bytes": 421077,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 536033,
+        "bytes": 421080,
+        "allocs": 196
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 551227,
+        "bytes": 421355,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 526972,
+        "bytes": 420377,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 529212,
+        "bytes": 421899,
+        "allocs": 196
+      }
+    ],
+    "baselineBytes": 421080,
+    "candidateBytes": 421355,
+    "baselineAllocs": 196,
+    "candidateAllocs": 196
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeColdParallel",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 2222468,
+        "bytes": 495785,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2299666,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2234480,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 2273689,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2164227,
+        "bytes": 495784,
+        "allocs": 155
+      },
+      {
+        "iterations": 128,
+        "ns": 2163497,
+        "bytes": 495784,
+        "allocs": 155
+      }
+    ],
+    "baselineBytes": 495784,
+    "candidateBytes": 495784,
+    "baselineAllocs": 155,
+    "candidateAllocs": 155
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeColdParallel-4",
+    "baseline": [
+      {
+        "iterations": 128,
+        "ns": 618343,
+        "bytes": 420561,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 607885,
+        "bytes": 419841,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 615317,
+        "bytes": 420892,
+        "allocs": 196
+      }
+    ],
+    "candidate": [
+      {
+        "iterations": 128,
+        "ns": 614942,
+        "bytes": 420572,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 607311,
+        "bytes": 421405,
+        "allocs": 196
+      },
+      {
+        "iterations": 128,
+        "ns": 612201,
+        "bytes": 421038,
+        "allocs": 196
+      }
+    ],
+    "baselineBytes": 420561,
+    "candidateBytes": 421038,
+    "baselineAllocs": 196,
+    "candidateAllocs": 196
+  }
+]

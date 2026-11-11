@@ -1,0 +1,252 @@
+{
+  "affinity": "0,2,4,6",
+  "allowed": "pid 161701's current affinity list: 0-19",
+  "topology": {
+    "cpus": [
+      {
+        "cpu": 0,
+        "core": 0,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 1,
+        "core": 0,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 2,
+        "core": 1,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 3,
+        "core": 1,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 4,
+        "core": 2,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 5,
+        "core": 2,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 6,
+        "core": 3,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 7,
+        "core": 3,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 8,
+        "core": 4,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 9,
+        "core": 4,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 10,
+        "core": 5,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 11,
+        "core": 5,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 12,
+        "core": 6,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 13,
+        "core": 7,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 14,
+        "core": 8,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 15,
+        "core": 9,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 16,
+        "core": 10,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 17,
+        "core": 11,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 18,
+        "core": 12,
+        "socket": 0,
+        "online": true
+      },
+      {
+        "cpu": 19,
+        "core": 13,
+        "socket": 0,
+        "online": true
+      }
+    ]
+  },
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "goEnv": {
+    "CGO_ENABLED": "1",
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOEXPERIMENT": "",
+    "GOOS": "linux"
+  },
+  "count": 5,
+  "benchtime": "200ms",
+  "cpu": [
+    1,
+    4
+  ],
+  "fixtureSizes": {
+    "scan": 8000,
+    "scoreRebuild": 8000,
+    "resultConstruction": 4096,
+    "matcherLoop": [
+      64,
+      8000,
+      64000
+    ]
+  },
+  "workers": [
+    1,
+    4
+  ],
+  "buildFlags": [
+    "-trimpath"
+  ],
+  "timedCommand": [
+    "-test.run=^$",
+    "-test.bench=Benchmark(MatcherHotPath|MatcherScanFrecency|FrecencyScore|BuildResultFrecency|MatcherLoop)",
+    "-test.benchmem",
+    "-test.count=5",
+    "-test.benchtime=200ms",
+    "-test.cpu=1,4"
+  ],
+  "environment": {
+    "GOGC": "100",
+    "FZF_DEFAULT_OPTS": "",
+    "cpuFrequency": "not fixed",
+    "externalHostLoad": "not controlled"
+  },
+  "rechecks": {
+    "cases": 28,
+    "pairs": 5,
+    "benchtime": "500ms",
+    "strictCases": 3,
+    "strictPairs": 8,
+    "strictBenchtime": "2s",
+    "strictOrder": "four pairs in each order",
+    "fixedIterations": 128,
+    "fixedIterationSamples": 3
+  },
+  "cli": {
+    "pairs": 16,
+    "items": 8000,
+    "configurations": 6,
+    "processes": 192,
+    "GOMAXPROCS": [
+      1,
+      4
+    ],
+    "requestedWorkers": [
+      1,
+      4
+    ],
+    "affinity": "0,2,4,6",
+    "filesystemCache": "warm",
+    "resourceCollector": "wait4 child rusage",
+    "clock": "process.hrtime.bigint",
+    "timingIncludes": "spawn, resource wrapper, database load/rebuild, full scan/sort/output, capture, wait and exit",
+    "timingExcludes": "fixture generation and three warmups per binary"
+  },
+  "preview": {
+    "samples": 3,
+    "benchtime": "200ms",
+    "cpu": [
+      1,
+      4
+    ],
+    "affinity": "0,2,4,6",
+    "fixture": "preview_snapshot_bench_test.go.txt",
+    "boundary": "changing previewRequest boxed and stored by EventBox.Set",
+    "timingExcludes": "request rendering, placeholder expansion, command execution"
+  },
+  "goBuildSettings": {
+    "CGO_ENABLED": "1",
+    "GOAMD64": "v1",
+    "GOEXPERIMENT": "",
+    "GOFLAGS": "",
+    "GOTOOLCHAIN": "auto"
+  },
+  "node": "v26.13.0",
+  "cCompiler": "cc (GCC) 16.2.1 20260810",
+  "resourceCollectorCompile": [
+    "cc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-o",
+    "rusage-wrapper",
+    "rusage-wrapper.c"
+  ],
+  "cliBuildSettings": {
+    "baseline": [
+      "-trimpath",
+      "-ldflags",
+      "-s -w -X main.version=0.74.5 -X main.revision=1c23df0b"
+    ],
+    "candidate": [
+      "-a",
+      "-trimpath",
+      "-tags",
+      "",
+      "-ldflags",
+      "-s -w -X main.version=0.75.0 -X main.revision=c7bf2b8e+frecency"
+    ]
+  },
+  "sourceMerge": "1873c8e161ff8525983a738eb7722d9dfdbd6d00",
+  "installedVersion": "0.75.0 (1873c8e1)"
+}

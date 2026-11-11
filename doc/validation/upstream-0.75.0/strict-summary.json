@@ -1,0 +1,404 @@
+[
+  {
+    "name": "BenchmarkMatcherScanFrecencyASCIICold-4",
+    "pairs": [
+      {
+        "pair": 0,
+        "baseline": {
+          "iterations": 2239,
+          "ns": 1181705,
+          "bytes": 486770,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2046,
+          "ns": 1133049,
+          "bytes": 486789,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 1,
+        "baseline": {
+          "iterations": 2203,
+          "ns": 1237721,
+          "bytes": 486776,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2037,
+          "ns": 2273869,
+          "bytes": 486790,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 2,
+        "baseline": {
+          "iterations": 2128,
+          "ns": 1158184,
+          "bytes": 486778,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2184,
+          "ns": 1124209,
+          "bytes": 486778,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 3,
+        "baseline": {
+          "iterations": 2066,
+          "ns": 1148296,
+          "bytes": 486784,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2127,
+          "ns": 1855609,
+          "bytes": 486785,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 4,
+        "baseline": {
+          "iterations": 2060,
+          "ns": 1148573,
+          "bytes": 486788,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2262,
+          "ns": 1063851,
+          "bytes": 486770,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 5,
+        "baseline": {
+          "iterations": 2272,
+          "ns": 1062788,
+          "bytes": 486766,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2148,
+          "ns": 1051314,
+          "bytes": 486779,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 6,
+        "baseline": {
+          "iterations": 2250,
+          "ns": 1051944,
+          "bytes": 486767,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2302,
+          "ns": 1056496,
+          "bytes": 486764,
+          "allocs": 30
+        }
+      },
+      {
+        "pair": 7,
+        "baseline": {
+          "iterations": 2264,
+          "ns": 1070757,
+          "bytes": 486769,
+          "allocs": 30
+        },
+        "candidate": {
+          "iterations": 2306,
+          "ns": 1055316,
+          "bytes": 486766,
+          "allocs": 30
+        }
+      }
+    ],
+    "ratio": 0.9873916143534962,
+    "minRatio": 0.9262371655959177,
+    "maxRatio": 1.8371418114421587,
+    "baselineNs": 1148434.5,
+    "candidateNs": 1094030,
+    "baselineAllocs": 30,
+    "candidateAllocs": 30,
+    "baselineFirstRatio": 0.9647454390558061,
+    "candidateFirstRatio": 1.3025856766494064
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyASCIIParallel-4",
+    "pairs": [
+      {
+        "pair": 0,
+        "baseline": {
+          "iterations": 5546,
+          "ns": 376374,
+          "bytes": 406752,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 6081,
+          "ns": 427668,
+          "bytes": 406559,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 1,
+        "baseline": {
+          "iterations": 5701,
+          "ns": 428928,
+          "bytes": 406843,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5607,
+          "ns": 430194,
+          "bytes": 407128,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 2,
+        "baseline": {
+          "iterations": 5666,
+          "ns": 427457,
+          "bytes": 406646,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5444,
+          "ns": 432174,
+          "bytes": 407109,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 3,
+        "baseline": {
+          "iterations": 5760,
+          "ns": 429311,
+          "bytes": 406710,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 4936,
+          "ns": 426107,
+          "bytes": 406958,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 4,
+        "baseline": {
+          "iterations": 5655,
+          "ns": 423799,
+          "bytes": 406534,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5623,
+          "ns": 430709,
+          "bytes": 406884,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 5,
+        "baseline": {
+          "iterations": 5743,
+          "ns": 424390,
+          "bytes": 406458,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5599,
+          "ns": 427111,
+          "bytes": 407209,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 6,
+        "baseline": {
+          "iterations": 5662,
+          "ns": 424173,
+          "bytes": 406599,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5649,
+          "ns": 423613,
+          "bytes": 406587,
+          "allocs": 70
+        }
+      },
+      {
+        "pair": 7,
+        "baseline": {
+          "iterations": 5606,
+          "ns": 430961,
+          "bytes": 407240,
+          "allocs": 70
+        },
+        "candidate": {
+          "iterations": 5656,
+          "ns": 425256,
+          "bytes": 406902,
+          "allocs": 70
+        }
+      }
+    ],
+    "ratio": 1.0046815498620347,
+    "minRatio": 0.9867621432101745,
+    "maxRatio": 1.1362846530312933,
+    "baselineNs": 425923.5,
+    "candidateNs": 427389.5,
+    "baselineAllocs": 70,
+    "candidateAllocs": 70,
+    "baselineFirstRatio": 1.0136699636705917,
+    "candidateFirstRatio": 0.9977442115872557
+  },
+  {
+    "name": "BenchmarkMatcherScanFrecencyUnicodeParallel-4",
+    "pairs": [
+      {
+        "pair": 0,
+        "baseline": {
+          "iterations": 3928,
+          "ns": 601797,
+          "bytes": 405829,
+          "allocs": 74
+        },
+        "candidate": {
+          "iterations": 3962,
+          "ns": 608795,
+          "bytes": 406151,
+          "allocs": 74
+        }
+      },
+      {
+        "pair": 1,
+        "baseline": {
+          "iterations": 3321,
+          "ns": 603803,
+          "bytes": 406321,
+          "allocs": 75
+        },
+        "candidate": {
+          "iterations": 4005,
+          "ns": 600892,
+          "bytes": 406077,
+          "allocs": 74
+        }
+      },
+      {
+        "pair": 2,
+        "baseline": {
+          "iterations": 4014,
+          "ns": 603754,
+          "bytes": 406038,
+          "allocs": 74
+        },
+        "candidate": {
+          "iterations": 3976,
+          "ns": 644247,
+          "bytes": 407074,
+          "allocs": 74
+        }
+      },
+      {
+        "pair": 3,
+        "baseline": {
+          "iterations": 3861,
+          "ns": 596880,
+          "bytes": 405757,
+          "allocs": 75
+        },
+        "candidate": {
+          "iterations": 4008,
+          "ns": 606425,
+          "bytes": 406205,
+          "allocs": 74
+        }
+      },
+      {
+        "pair": 4,
+        "baseline": {
+          "iterations": 3979,
+          "ns": 603563,
+          "bytes": 406100,
+          "allocs": 74
+        },
+        "candidate": {
+          "iterations": 3822,
+          "ns": 600999,
+          "bytes": 406104,
+          "allocs": 75
+        }
+      },
+      {
+        "pair": 5,
+        "baseline": {
+          "iterations": 3841,
+          "ns": 624767,
+          "bytes": 406984,
+          "allocs": 74
+        },
+        "candidate": {
+          "iterations": 4005,
+          "ns": 598828,
+          "bytes": 405843,
+          "allocs": 74
+        }
+      },
+      {
+        "pair": 6,
+        "baseline": {
+          "iterations": 2198,
+          "ns": 1007134,
+          "bytes": 427731,
+          "allocs": 68
+        },
+        "candidate": {
+          "iterations": 2271,
+          "ns": 1021954,
+          "bytes": 429139,
+          "allocs": 68
+        }
+      },
+      {
+        "pair": 7,
+        "baseline": {
+          "iterations": 2332,
+          "ns": 996609,
+          "bytes": 427718,
+          "allocs": 68
+        },
+        "candidate": {
+          "iterations": 2082,
+          "ns": 1008279,
+          "bytes": 428690,
+          "allocs": 69
+        }
+      }
+    ],
+    "ratio": 1.0116691067882617,
+    "minRatio": 0.958482122135132,
+    "maxRatio": 1.0670687067911766,
+    "baselineNs": 603778.5,
+    "candidateNs": 607610,
+    "baselineAllocs": 74,
+    "candidateAllocs": 74,
+    "baselineFirstRatio": 1.0131717644918619,
+    "candidateFirstRatio": 1.003444299373466
+  }
+]

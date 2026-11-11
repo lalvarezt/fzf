@@ -1,0 +1,30 @@
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+=== RUN   TestPreviewRequestSize
+    preview_snapshot_bench_test.go:11: previewRequest bytes: 136
+--- PASS: TestPreviewRequestSize (0.00s)
+goos: linux
+goarch: amd64
+pkg: github.com/junegunn/fzf/src
+cpu: 13th Gen Intel(R) Core(TM) i7-1370P
+BenchmarkPreviewRequestSnapshot
+BenchmarkPreviewRequestSnapshot     	 4533284	        53.45 ns/op	     144 B/op	       1 allocs/op
+BenchmarkPreviewRequestSnapshot     	 4489318	        56.63 ns/op	     144 B/op	       1 allocs/op
+BenchmarkPreviewRequestSnapshot     	 4388548	        54.09 ns/op	     144 B/op	       1 allocs/op
+BenchmarkPreviewRequestSnapshot-4   	 5648301	        43.07 ns/op	     144 B/op	       1 allocs/op
+BenchmarkPreviewRequestSnapshot-4   	 5625604	        43.45 ns/op	     144 B/op	       1 allocs/op
+BenchmarkPreviewRequestSnapshot-4   	 5013374	        44.51 ns/op	     144 B/op	       1 allocs/op
+PASS

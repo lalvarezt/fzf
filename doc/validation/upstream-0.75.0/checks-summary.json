@@ -1,0 +1,62 @@
+{
+  "unit": "pass",
+  "goRace": "pass",
+  "callerRaceRepeated": 3,
+  "fuzzTargets": 3,
+  "fuzzSecondsPerTarget": 30,
+  "interactiveTests": 17,
+  "interactiveAssertions": 256,
+  "interactiveInstrumentedSeeds": [
+    1,
+    2
+  ],
+  "remainingInstrumentedRaceSignatures": {
+    "github.com/junegunn/fzf/src/tui.(*LightRenderer).flush()": 16
+  },
+  "ruby": {
+    "baseline": 979,
+    "candidate": 979,
+    "newOffenses": []
+  },
+  "tcell": "baseline-reproduced TestGetCharEventKey nil-pointer panic",
+  "windowsCrossBuild": [
+    "amd64",
+    "arm64"
+  ],
+  "nativeWindows": "not run",
+  "releaseYamlSyntax": "pass",
+  "independentForkFiles": 22,
+  "unchangedIndependentForkFiles": [
+    ".gitignore",
+    ".rubocop.yml",
+    "README.md",
+    "REGRESSION-VALIDATION.md",
+    "src/algo/algo.go",
+    "src/algo/hotpath_test.go",
+    "src/frecency.go",
+    "src/frecency_bench_test.go",
+    "src/frecency_cache_test.go",
+    "src/frecency_lock_posix.go",
+    "src/frecency_lock_unix.go",
+    "src/frecency_lock_windows.go",
+    "src/frecency_scoring_test.go",
+    "src/frecency_test.go",
+    "src/hotpath_bench_test.go",
+    "src/matcher_test.go",
+    "src/pattern.go",
+    "src/pattern_test.go",
+    "src/result.go",
+    "src/result_test.go"
+  ],
+  "changedIndependentForkFiles": [
+    "src/core.go",
+    "test/test_frecency.rb"
+  ],
+  "baselineInstrumentedRaceSignatures": {
+    "github.com/junegunn/fzf/src.Run.func10()": 3,
+    "github.com/junegunn/fzf/src.(*Matcher).Loop()": 1,
+    "github.com/junegunn/fzf/src.MatchResult.final()": 1,
+    "github.com/junegunn/fzf/src/tui.(*LightRenderer).flush()": 1,
+    "github.com/junegunn/fzf/src/tui.(*LightRenderer).stderrInternal()": 1
+  }
+}

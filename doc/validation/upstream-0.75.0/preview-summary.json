@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "size": 136,
+    "samples": [
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4533284,
+        "ns": 53.45,
+        "bytes": 144,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4489318,
+        "ns": 56.63,
+        "bytes": 144,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4388548,
+        "ns": 54.09,
+        "bytes": 144,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5648301,
+        "ns": 43.07,
+        "bytes": 144,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5625604,
+        "ns": 43.45,
+        "bytes": 144,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5013374,
+        "ns": 44.51,
+        "bytes": 144,
+        "allocs": 1
+      }
+    ],
+    "bytes": 144,
+    "allocs": 1
+  },
+  "candidate": {
+    "size": 160,
+    "samples": [
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4206649,
+        "ns": 56.63,
+        "bytes": 160,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4307415,
+        "ns": 55.9,
+        "bytes": 160,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot",
+        "iterations": 4314363,
+        "ns": 59.32,
+        "bytes": 160,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5326856,
+        "ns": 44.33,
+        "bytes": 160,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5505124,
+        "ns": 44.66,
+        "bytes": 160,
+        "allocs": 1
+      },
+      {
+        "name": "BenchmarkPreviewRequestSnapshot-4",
+        "iterations": 5399673,
+        "ns": 48.32,
+        "bytes": 160,
+        "allocs": 1
+      }
+    ],
+    "bytes": 160,
+    "allocs": 1
+  }
+}

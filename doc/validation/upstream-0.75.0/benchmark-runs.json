@@ -1,0 +1,38 @@
+[
+  {
+    "label": "baseline",
+    "start": "2026-11-11T17:29:02.534Z",
+    "end": "2026-11-11T17:32:19.434Z",
+    "exit": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "0,2,4,6",
+      "/tmp/fzf-merge-validation-20261111/baseline.test",
+      "-test.run=^$",
+      "-test.bench=Benchmark(MatcherHotPath|MatcherScanFrecency|FrecencyScore|BuildResultFrecency|MatcherLoop)",
+      "-test.benchmem",
+      "-test.count=5",
+      "-test.benchtime=200ms",
+      "-test.cpu=1,4"
+    ]
+  },
+  {
+    "label": "candidate",
+    "start": "2026-11-11T17:34:42.684Z",
+    "end": "2026-11-11T17:37:56.629Z",
+    "exit": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "0,2,4,6",
+      "/tmp/fzf-merge-validation-20261111/candidate.test",
+      "-test.run=^$",
+      "-test.bench=Benchmark(MatcherHotPath|MatcherScanFrecency|FrecencyScore|BuildResultFrecency|MatcherLoop)",
+      "-test.benchmem",
+      "-test.count=5",
+      "-test.benchtime=200ms",
+      "-test.cpu=1,4"
+    ]
+  }
+]

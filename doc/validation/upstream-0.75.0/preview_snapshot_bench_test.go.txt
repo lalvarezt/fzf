@@ -1,0 +1,23 @@
+package fzf
+
+import (
+	"testing"
+	"unsafe"
+
+	"github.com/junegunn/fzf/src/util"
+)
+
+func TestPreviewRequestSize(t *testing.T) {
+	t.Logf("previewRequest bytes: %d", unsafe.Sizeof(previewRequest{}))
+}
+
+func BenchmarkPreviewRequestSnapshot(b *testing.B) {
+	box := util.NewEventBox()
+	request := previewRequest{query: "file"}
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		request.scrollOffset = i
+		box.Set(reqPreviewEnqueue, request)
+	}
+}

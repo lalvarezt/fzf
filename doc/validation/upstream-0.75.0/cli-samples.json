@@ -1,0 +1,2014 @@
+{
+  "timing": "Fresh process, spawn and wait, gob load, score rebuild, scan, full ordered output, capture, and clean exit. Filesystem cache warm. Fixture generation and three warmups per binary excluded.",
+  "clock": "process.hrtime.bigint",
+  "configurations": [
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=1",
+        "--frecency",
+        "--frecency-file=/tmp/fzf-merge-validation-20261111/ascii-history.gob"
+      ],
+      "inputBytes": 224000,
+      "outputBytes": 224000,
+      "outputHash": "fe2137eace59775a17eccd4309f34d072928ac7e"
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=1",
+        "--frecency",
+        "--frecency-file=/tmp/fzf-merge-validation-20261111/unicode-history.gob"
+      ],
+      "inputBytes": 304000,
+      "outputBytes": 304000,
+      "outputHash": "fe5cf5e405ca2fc5ab44069f65ae916008181013"
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=1"
+      ],
+      "inputBytes": 224000,
+      "outputBytes": 224000,
+      "outputHash": "17c0e063e04b8a2f15633a8a3a6ca1a1047b0c6c"
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=4",
+        "--frecency",
+        "--frecency-file=/tmp/fzf-merge-validation-20261111/ascii-history.gob"
+      ],
+      "inputBytes": 224000,
+      "outputBytes": 224000,
+      "outputHash": "fe2137eace59775a17eccd4309f34d072928ac7e"
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=4",
+        "--frecency",
+        "--frecency-file=/tmp/fzf-merge-validation-20261111/unicode-history.gob"
+      ],
+      "inputBytes": 304000,
+      "outputBytes": 304000,
+      "outputHash": "fe5cf5e405ca2fc5ab44069f65ae916008181013"
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "items": 8000,
+      "args": [
+        "--sync",
+        "--filter=file",
+        "--threads=4"
+      ],
+      "inputBytes": 224000,
+      "outputBytes": 224000,
+      "outputHash": "17c0e063e04b8a2f15633a8a3a6ca1a1047b0c6c"
+    }
+  ],
+  "samples": [
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 12767358,
+      "maxRssKiB": 13108,
+      "userSeconds": 0.005416,
+      "systemSeconds": 0.00635
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 12288627,
+      "maxRssKiB": 13092,
+      "userSeconds": 0.005171,
+      "systemSeconds": 0.006203
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 11817675,
+      "maxRssKiB": 15480,
+      "userSeconds": 0.004918,
+      "systemSeconds": 0.005895
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 12622412,
+      "maxRssKiB": 13184,
+      "userSeconds": 0.008804,
+      "systemSeconds": 0.002924
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 11859878,
+      "maxRssKiB": 13304,
+      "userSeconds": 0.00594,
+      "systemSeconds": 0.004933
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 12347645,
+      "maxRssKiB": 13112,
+      "userSeconds": 0.007218,
+      "systemSeconds": 0.004145
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 12613089,
+      "maxRssKiB": 13116,
+      "userSeconds": 0.006251,
+      "systemSeconds": 0.005219
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 11774607,
+      "maxRssKiB": 13448,
+      "userSeconds": 0.004931,
+      "systemSeconds": 0.005947
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 11775604,
+      "maxRssKiB": 15416,
+      "userSeconds": 0.005913,
+      "systemSeconds": 0.004896
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 11972086,
+      "maxRssKiB": 15396,
+      "userSeconds": 0.005009,
+      "systemSeconds": 0.006002
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 11361322,
+      "maxRssKiB": 13272,
+      "userSeconds": 0.006279,
+      "systemSeconds": 0.004196
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 11941428,
+      "maxRssKiB": 13456,
+      "userSeconds": 0.006021,
+      "systemSeconds": 0.005018
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 12228941,
+      "maxRssKiB": 12896,
+      "userSeconds": 0.004103,
+      "systemSeconds": 0.007197
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 12546660,
+      "maxRssKiB": 15380,
+      "userSeconds": 0.007174,
+      "systemSeconds": 0.004139
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 12193765,
+      "maxRssKiB": 15460,
+      "userSeconds": 0.005094,
+      "systemSeconds": 0.006118
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 12559468,
+      "maxRssKiB": 15224,
+      "userSeconds": 0.006695,
+      "systemSeconds": 0.004787
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 12712450,
+      "maxRssKiB": 15156,
+      "userSeconds": 0.005246,
+      "systemSeconds": 0.006338
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 11764989,
+      "maxRssKiB": 15168,
+      "userSeconds": 0.004917,
+      "systemSeconds": 0.005883
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 11918014,
+      "maxRssKiB": 13292,
+      "userSeconds": 0.006999,
+      "systemSeconds": 0.003996
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 12427919,
+      "maxRssKiB": 15396,
+      "userSeconds": 0.005151,
+      "systemSeconds": 0.006192
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 12133064,
+      "maxRssKiB": 14984,
+      "userSeconds": 0.005999,
+      "systemSeconds": 0.005077
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 12189824,
+      "maxRssKiB": 15364,
+      "userSeconds": 0.005081,
+      "systemSeconds": 0.006112
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 12412242,
+      "maxRssKiB": 15260,
+      "userSeconds": 0.0038,
+      "systemSeconds": 0.007605
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 12819222,
+      "maxRssKiB": 13112,
+      "userSeconds": 0.005924,
+      "systemSeconds": 0.005948
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 12791981,
+      "maxRssKiB": 15392,
+      "userSeconds": 0.005309,
+      "systemSeconds": 0.006349
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 12054409,
+      "maxRssKiB": 13292,
+      "userSeconds": 0.006603,
+      "systemSeconds": 0.00441
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 13048464,
+      "maxRssKiB": 15388,
+      "userSeconds": 0.005531,
+      "systemSeconds": 0.006397
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 12680070,
+      "maxRssKiB": 15352,
+      "userSeconds": 0.005254,
+      "systemSeconds": 0.00629
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 11720795,
+      "maxRssKiB": 15364,
+      "userSeconds": 0.005931,
+      "systemSeconds": 0.00493
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 12524380,
+      "maxRssKiB": 13108,
+      "userSeconds": 0.006779,
+      "systemSeconds": 0.00488
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 11996449,
+      "maxRssKiB": 13132,
+      "userSeconds": 0.00641,
+      "systemSeconds": 0.004604
+    },
+    {
+      "mode": "ascii",
+      "workers": 1,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 12319428,
+      "maxRssKiB": 15380,
+      "userSeconds": 0.007477,
+      "systemSeconds": 0.003757
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 16558511,
+      "maxRssKiB": 17320,
+      "userSeconds": 0.00782,
+      "systemSeconds": 0.007745
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 16281862,
+      "maxRssKiB": 17124,
+      "userSeconds": 0.010041,
+      "systemSeconds": 0.005043
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 16390220,
+      "maxRssKiB": 17580,
+      "userSeconds": 0.012218,
+      "systemSeconds": 0.003044
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 16591077,
+      "maxRssKiB": 17564,
+      "userSeconds": 0.010933,
+      "systemSeconds": 0.004543
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 16744171,
+      "maxRssKiB": 17596,
+      "userSeconds": 0.00983,
+      "systemSeconds": 0.005864
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 17010262,
+      "maxRssKiB": 17412,
+      "userSeconds": 0.008945,
+      "systemSeconds": 0.006936
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 16507022,
+      "maxRssKiB": 17340,
+      "userSeconds": 0.008132,
+      "systemSeconds": 0.007123
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 17122099,
+      "maxRssKiB": 17424,
+      "userSeconds": 0.009929,
+      "systemSeconds": 0.005908
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 16989336,
+      "maxRssKiB": 17592,
+      "userSeconds": 0.011091,
+      "systemSeconds": 0.004614
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 16659704,
+      "maxRssKiB": 17580,
+      "userSeconds": 0.011274,
+      "systemSeconds": 0.004098
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 17938478,
+      "maxRssKiB": 17588,
+      "userSeconds": 0.010474,
+      "systemSeconds": 0.00631
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 18174347,
+      "maxRssKiB": 17604,
+      "userSeconds": 0.009353,
+      "systemSeconds": 0.007452
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 16692176,
+      "maxRssKiB": 17588,
+      "userSeconds": 0.010317,
+      "systemSeconds": 0.00518
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 16803509,
+      "maxRssKiB": 17584,
+      "userSeconds": 0.0104,
+      "systemSeconds": 0.005185
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 16308790,
+      "maxRssKiB": 17592,
+      "userSeconds": 0.009463,
+      "systemSeconds": 0.005665
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 17377032,
+      "maxRssKiB": 17372,
+      "userSeconds": 0.011074,
+      "systemSeconds": 0.005049
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 16435955,
+      "maxRssKiB": 17608,
+      "userSeconds": 0.01058,
+      "systemSeconds": 0.004826
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 16734201,
+      "maxRssKiB": 17400,
+      "userSeconds": 0.009331,
+      "systemSeconds": 0.006212
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 17574496,
+      "maxRssKiB": 17556,
+      "userSeconds": 0.011069,
+      "systemSeconds": 0.005033
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 17975746,
+      "maxRssKiB": 17492,
+      "userSeconds": 0.009285,
+      "systemSeconds": 0.007255
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 17224550,
+      "maxRssKiB": 15400,
+      "userSeconds": 0.010965,
+      "systemSeconds": 0.004965
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 16981162,
+      "maxRssKiB": 17404,
+      "userSeconds": 0.008275,
+      "systemSeconds": 0.007247
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 21933043,
+      "maxRssKiB": 17592,
+      "userSeconds": 0.014431,
+      "systemSeconds": 0.006149
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 17726429,
+      "maxRssKiB": 17564,
+      "userSeconds": 0.010192,
+      "systemSeconds": 0.006106
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 16471538,
+      "maxRssKiB": 17328,
+      "userSeconds": 0.011173,
+      "systemSeconds": 0.004066
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 16453729,
+      "maxRssKiB": 17592,
+      "userSeconds": 0.009155,
+      "systemSeconds": 0.006114
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 17454351,
+      "maxRssKiB": 17592,
+      "userSeconds": 0.010018,
+      "systemSeconds": 0.006031
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 16520376,
+      "maxRssKiB": 17600,
+      "userSeconds": 0.011258,
+      "systemSeconds": 0.004098
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 16041597,
+      "maxRssKiB": 15240,
+      "userSeconds": 0.009688,
+      "systemSeconds": 0.005385
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 16957050,
+      "maxRssKiB": 17348,
+      "userSeconds": 0.013478,
+      "systemSeconds": 0.002081
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 16918708,
+      "maxRssKiB": 17576,
+      "userSeconds": 0.006176,
+      "systemSeconds": 0.009254
+    },
+    {
+      "mode": "unicode",
+      "workers": 1,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 52498675,
+      "maxRssKiB": 15744,
+      "userSeconds": 0.045236,
+      "systemSeconds": 0.006033
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 8721768,
+      "maxRssKiB": 12780,
+      "userSeconds": 0.003298,
+      "systemSeconds": 0.004416
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 8276609,
+      "maxRssKiB": 12776,
+      "userSeconds": 0.003153,
+      "systemSeconds": 0.00421
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 8795740,
+      "maxRssKiB": 12784,
+      "userSeconds": 0.00097,
+      "systemSeconds": 0.006749
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 8537620,
+      "maxRssKiB": 12792,
+      "userSeconds": 0.00317,
+      "systemSeconds": 0.004237
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 8682395,
+      "maxRssKiB": 12792,
+      "userSeconds": 0.002571,
+      "systemSeconds": 0.005178
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 8879375,
+      "maxRssKiB": 12768,
+      "userSeconds": 0.002865,
+      "systemSeconds": 0.004919
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 8764402,
+      "maxRssKiB": 12600,
+      "userSeconds": 0.001927,
+      "systemSeconds": 0.00577
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 8611999,
+      "maxRssKiB": 12776,
+      "userSeconds": 0.002187,
+      "systemSeconds": 0.005412
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 8524095,
+      "maxRssKiB": 12772,
+      "userSeconds": 0.002829,
+      "systemSeconds": 0.004713
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 8717036,
+      "maxRssKiB": 12764,
+      "userSeconds": 0.001908,
+      "systemSeconds": 0.005711
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 8839176,
+      "maxRssKiB": 12608,
+      "userSeconds": 0.003398,
+      "systemSeconds": 0.004528
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 8800145,
+      "maxRssKiB": 12744,
+      "userSeconds": 0.003277,
+      "systemSeconds": 0.004371
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 8685057,
+      "maxRssKiB": 10712,
+      "userSeconds": 0.00432,
+      "systemSeconds": 0.003241
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 8690906,
+      "maxRssKiB": 12764,
+      "userSeconds": 0.003854,
+      "systemSeconds": 0.003865
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 8489706,
+      "maxRssKiB": 10700,
+      "userSeconds": 0.002107,
+      "systemSeconds": 0.005269
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 8703721,
+      "maxRssKiB": 12612,
+      "userSeconds": 0.004903,
+      "systemSeconds": 0.00292
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 8688062,
+      "maxRssKiB": 12348,
+      "userSeconds": 0.002889,
+      "systemSeconds": 0.00481
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 8556266,
+      "maxRssKiB": 12768,
+      "userSeconds": 0.003217,
+      "systemSeconds": 0.00429
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 8574928,
+      "maxRssKiB": 12768,
+      "userSeconds": 0.002152,
+      "systemSeconds": 0.005409
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 8517334,
+      "maxRssKiB": 12776,
+      "userSeconds": 0.001879,
+      "systemSeconds": 0.005599
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 8623553,
+      "maxRssKiB": 12764,
+      "userSeconds": 0.001907,
+      "systemSeconds": 0.005709
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 9071870,
+      "maxRssKiB": 12600,
+      "userSeconds": 0.002002,
+      "systemSeconds": 0.005993
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 8539722,
+      "maxRssKiB": 10700,
+      "userSeconds": 0.003212,
+      "systemSeconds": 0.004287
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 8629443,
+      "maxRssKiB": 12612,
+      "userSeconds": 0.002833,
+      "systemSeconds": 0.004728
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 8878049,
+      "maxRssKiB": 12764,
+      "userSeconds": 0.00111,
+      "systemSeconds": 0.00663
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 8382638,
+      "maxRssKiB": 10700,
+      "userSeconds": 0.001052,
+      "systemSeconds": 0.006299
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 8620704,
+      "maxRssKiB": 10348,
+      "userSeconds": 0.001889,
+      "systemSeconds": 0.005658
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 8613138,
+      "maxRssKiB": 10712,
+      "userSeconds": 0.004228,
+      "systemSeconds": 0.003144
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 8694893,
+      "maxRssKiB": 12780,
+      "userSeconds": 0.002904,
+      "systemSeconds": 0.004806
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 8693171,
+      "maxRssKiB": 12584,
+      "userSeconds": 0.001846,
+      "systemSeconds": 0.005728
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 8677631,
+      "maxRssKiB": 12772,
+      "userSeconds": 0.002166,
+      "systemSeconds": 0.005407
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 1,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 9047278,
+      "maxRssKiB": 12804,
+      "userSeconds": 0.003367,
+      "systemSeconds": 0.004479
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 12334286,
+      "maxRssKiB": 17472,
+      "userSeconds": 0.005372,
+      "systemSeconds": 0.007469
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 11720194,
+      "maxRssKiB": 15436,
+      "userSeconds": 0.007528,
+      "systemSeconds": 0.005351
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 11726886,
+      "maxRssKiB": 15764,
+      "userSeconds": 0.006478,
+      "systemSeconds": 0.006464
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 11682233,
+      "maxRssKiB": 15148,
+      "userSeconds": 0.005092,
+      "systemSeconds": 0.007672
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 12353661,
+      "maxRssKiB": 15628,
+      "userSeconds": 0.008965,
+      "systemSeconds": 0.00561
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 11899304,
+      "maxRssKiB": 17472,
+      "userSeconds": 0.006394,
+      "systemSeconds": 0.006385
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 11905011,
+      "maxRssKiB": 15540,
+      "userSeconds": 0.006683,
+      "systemSeconds": 0.006703
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 11701344,
+      "maxRssKiB": 15424,
+      "userSeconds": 0.006232,
+      "systemSeconds": 0.006254
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 12899285,
+      "maxRssKiB": 17304,
+      "userSeconds": 0.004078,
+      "systemSeconds": 0.009191
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 11870952,
+      "maxRssKiB": 15076,
+      "userSeconds": 0.006166,
+      "systemSeconds": 0.006196
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 11512483,
+      "maxRssKiB": 17504,
+      "userSeconds": 0.007083,
+      "systemSeconds": 0.005334
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 11787306,
+      "maxRssKiB": 15424,
+      "userSeconds": 0.009007,
+      "systemSeconds": 0.006296
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 11951158,
+      "maxRssKiB": 15528,
+      "userSeconds": 0.009344,
+      "systemSeconds": 0.004091
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 12324307,
+      "maxRssKiB": 17356,
+      "userSeconds": 0.009381,
+      "systemSeconds": 0.003758
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 12053576,
+      "maxRssKiB": 17664,
+      "userSeconds": 0.00736,
+      "systemSeconds": 0.00633
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 12530554,
+      "maxRssKiB": 17132,
+      "userSeconds": 0.007259,
+      "systemSeconds": 0.006254
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 12294011,
+      "maxRssKiB": 17240,
+      "userSeconds": 0.005561,
+      "systemSeconds": 0.007443
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 12963338,
+      "maxRssKiB": 15544,
+      "userSeconds": 0.008609,
+      "systemSeconds": 0.006042
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 12139615,
+      "maxRssKiB": 15228,
+      "userSeconds": 0.007379,
+      "systemSeconds": 0.005553
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 12293826,
+      "maxRssKiB": 17664,
+      "userSeconds": 0.005453,
+      "systemSeconds": 0.007247
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 12019808,
+      "maxRssKiB": 17468,
+      "userSeconds": 0.007665,
+      "systemSeconds": 0.005103
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 12100783,
+      "maxRssKiB": 15552,
+      "userSeconds": 0.008967,
+      "systemSeconds": 0.005011
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 11855140,
+      "maxRssKiB": 15436,
+      "userSeconds": 0.006307,
+      "systemSeconds": 0.00631
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 11799103,
+      "maxRssKiB": 15160,
+      "userSeconds": 0.006088,
+      "systemSeconds": 0.006133
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 11700517,
+      "maxRssKiB": 15432,
+      "userSeconds": 0.009407,
+      "systemSeconds": 0.003131
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 12149831,
+      "maxRssKiB": 15268,
+      "userSeconds": 0.010307,
+      "systemSeconds": 0.002828
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 15197085,
+      "maxRssKiB": 15204,
+      "userSeconds": 0.009869,
+      "systemSeconds": 0.005518
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 14091358,
+      "maxRssKiB": 15832,
+      "userSeconds": 0.010769,
+      "systemSeconds": 0.004503
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 15689544,
+      "maxRssKiB": 15440,
+      "userSeconds": 0.006217,
+      "systemSeconds": 0.00828
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 13406016,
+      "maxRssKiB": 17304,
+      "userSeconds": 0.006491,
+      "systemSeconds": 0.007825
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 13786293,
+      "maxRssKiB": 15500,
+      "userSeconds": 0.006741,
+      "systemSeconds": 0.007587
+    },
+    {
+      "mode": "ascii",
+      "workers": 4,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 13315186,
+      "maxRssKiB": 17588,
+      "userSeconds": 0.004258,
+      "systemSeconds": 0.009665
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 17325346,
+      "maxRssKiB": 20048,
+      "userSeconds": 0.012163,
+      "systemSeconds": 0.007541
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 17163519,
+      "maxRssKiB": 17692,
+      "userSeconds": 0.009034,
+      "systemSeconds": 0.00997
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 16161911,
+      "maxRssKiB": 18044,
+      "userSeconds": 0.014327,
+      "systemSeconds": 0.004794
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 17100872,
+      "maxRssKiB": 18048,
+      "userSeconds": 0.014189,
+      "systemSeconds": 0.006086
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 17136131,
+      "maxRssKiB": 20016,
+      "userSeconds": 0.012558,
+      "systemSeconds": 0.006719
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 16701354,
+      "maxRssKiB": 17644,
+      "userSeconds": 0.010332,
+      "systemSeconds": 0.009511
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 16646426,
+      "maxRssKiB": 17760,
+      "userSeconds": 0.013054,
+      "systemSeconds": 0.006516
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 18390436,
+      "maxRssKiB": 19872,
+      "userSeconds": 0.011199,
+      "systemSeconds": 0.008358
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 17583749,
+      "maxRssKiB": 19892,
+      "userSeconds": 0.01482,
+      "systemSeconds": 0.007447
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 17151278,
+      "maxRssKiB": 17884,
+      "userSeconds": 0.012537,
+      "systemSeconds": 0.007105
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 16723880,
+      "maxRssKiB": 19960,
+      "userSeconds": 0.010829,
+      "systemSeconds": 0.008665
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 16380547,
+      "maxRssKiB": 19960,
+      "userSeconds": 0.015524,
+      "systemSeconds": 0.004436
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 18030691,
+      "maxRssKiB": 17828,
+      "userSeconds": 0.014387,
+      "systemSeconds": 0.005186
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 16811814,
+      "maxRssKiB": 17876,
+      "userSeconds": 0.008432,
+      "systemSeconds": 0.010577
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 16178881,
+      "maxRssKiB": 20028,
+      "userSeconds": 0.015124,
+      "systemSeconds": 0.004324
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 16607013,
+      "maxRssKiB": 18024,
+      "userSeconds": 0.012778,
+      "systemSeconds": 0.006365
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 17335533,
+      "maxRssKiB": 17876,
+      "userSeconds": 0.015084,
+      "systemSeconds": 0.004022
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 16712268,
+      "maxRssKiB": 19988,
+      "userSeconds": 0.012176,
+      "systemSeconds": 0.007527
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 16699096,
+      "maxRssKiB": 17656,
+      "userSeconds": 0.012608,
+      "systemSeconds": 0.005876
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 16567557,
+      "maxRssKiB": 17912,
+      "userSeconds": 0.009708,
+      "systemSeconds": 0.009721
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 15754624,
+      "maxRssKiB": 17856,
+      "userSeconds": 0.010888,
+      "systemSeconds": 0.00816
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 18318887,
+      "maxRssKiB": 17740,
+      "userSeconds": 0.016532,
+      "systemSeconds": 0.003552
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 16483561,
+      "maxRssKiB": 20132,
+      "userSeconds": 0.011777,
+      "systemSeconds": 0.007543
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 18367180,
+      "maxRssKiB": 17988,
+      "userSeconds": 0.014746,
+      "systemSeconds": 0.007356
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 16475942,
+      "maxRssKiB": 18020,
+      "userSeconds": 0.011122,
+      "systemSeconds": 0.008078
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 16692974,
+      "maxRssKiB": 19804,
+      "userSeconds": 0.013793,
+      "systemSeconds": 0.005305
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 16708926,
+      "maxRssKiB": 20072,
+      "userSeconds": 0.006487,
+      "systemSeconds": 0.01299
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 16248094,
+      "maxRssKiB": 17968,
+      "userSeconds": 0.013594,
+      "systemSeconds": 0.005844
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 15818350,
+      "maxRssKiB": 18008,
+      "userSeconds": 0.012578,
+      "systemSeconds": 0.006689
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 16629641,
+      "maxRssKiB": 18016,
+      "userSeconds": 0.013784,
+      "systemSeconds": 0.00746
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 16224594,
+      "maxRssKiB": 19748,
+      "userSeconds": 0.012672,
+      "systemSeconds": 0.007397
+    },
+    {
+      "mode": "unicode",
+      "workers": 4,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 21415622,
+      "maxRssKiB": 17864,
+      "userSeconds": 0.016247,
+      "systemSeconds": 0.006106
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 0,
+      "label": "baseline",
+      "nanoseconds": 9756082,
+      "maxRssKiB": 13132,
+      "userSeconds": 0.003228,
+      "systemSeconds": 0.006439
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 0,
+      "label": "candidate",
+      "nanoseconds": 9379942,
+      "maxRssKiB": 13264,
+      "userSeconds": 0.001072,
+      "systemSeconds": 0.008544
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 1,
+      "label": "candidate",
+      "nanoseconds": 9378117,
+      "maxRssKiB": 13036,
+      "userSeconds": 0.003411,
+      "systemSeconds": 0.005911
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 1,
+      "label": "baseline",
+      "nanoseconds": 9591003,
+      "maxRssKiB": 15388,
+      "userSeconds": 0.002439,
+      "systemSeconds": 0.007266
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 2,
+      "label": "baseline",
+      "nanoseconds": 9759745,
+      "maxRssKiB": 15128,
+      "userSeconds": 0.004609,
+      "systemSeconds": 0.005609
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 2,
+      "label": "candidate",
+      "nanoseconds": 9770768,
+      "maxRssKiB": 15224,
+      "userSeconds": 0.00414,
+      "systemSeconds": 0.006222
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 3,
+      "label": "candidate",
+      "nanoseconds": 9290085,
+      "maxRssKiB": 15380,
+      "userSeconds": 0.005334,
+      "systemSeconds": 0.004387
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 3,
+      "label": "baseline",
+      "nanoseconds": 9875381,
+      "maxRssKiB": 15172,
+      "userSeconds": 0.008149,
+      "systemSeconds": 0.002307
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 4,
+      "label": "baseline",
+      "nanoseconds": 9963121,
+      "maxRssKiB": 13052,
+      "userSeconds": 0.00452,
+      "systemSeconds": 0.005652
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 4,
+      "label": "candidate",
+      "nanoseconds": 9589027,
+      "maxRssKiB": 15180,
+      "userSeconds": 0.005423,
+      "systemSeconds": 0.004308
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 5,
+      "label": "candidate",
+      "nanoseconds": 9158805,
+      "maxRssKiB": 13320,
+      "userSeconds": 0.002021,
+      "systemSeconds": 0.007214
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 5,
+      "label": "baseline",
+      "nanoseconds": 9586639,
+      "maxRssKiB": 13140,
+      "userSeconds": 0.003424,
+      "systemSeconds": 0.006875
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 6,
+      "label": "baseline",
+      "nanoseconds": 9686287,
+      "maxRssKiB": 15396,
+      "userSeconds": 0.000994,
+      "systemSeconds": 0.008856
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 6,
+      "label": "candidate",
+      "nanoseconds": 9383462,
+      "maxRssKiB": 15192,
+      "userSeconds": 0.003961,
+      "systemSeconds": 0.006019
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 7,
+      "label": "candidate",
+      "nanoseconds": 9480885,
+      "maxRssKiB": 12972,
+      "userSeconds": 0.002106,
+      "systemSeconds": 0.008335
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 7,
+      "label": "baseline",
+      "nanoseconds": 9532808,
+      "maxRssKiB": 13120,
+      "userSeconds": 0.004608,
+      "systemSeconds": 0.005512
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 8,
+      "label": "baseline",
+      "nanoseconds": 9647584,
+      "maxRssKiB": 15160,
+      "userSeconds": 0.003972,
+      "systemSeconds": 0.005607
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 8,
+      "label": "candidate",
+      "nanoseconds": 9312985,
+      "maxRssKiB": 13328,
+      "userSeconds": 0.003752,
+      "systemSeconds": 0.005613
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 9,
+      "label": "candidate",
+      "nanoseconds": 9715681,
+      "maxRssKiB": 15352,
+      "userSeconds": 0.004153,
+      "systemSeconds": 0.005158
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 9,
+      "label": "baseline",
+      "nanoseconds": 9494830,
+      "maxRssKiB": 15524,
+      "userSeconds": 0.00458,
+      "systemSeconds": 0.005802
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 10,
+      "label": "baseline",
+      "nanoseconds": 9199487,
+      "maxRssKiB": 12804,
+      "userSeconds": 0.006604,
+      "systemSeconds": 0.002853
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 10,
+      "label": "candidate",
+      "nanoseconds": 9368416,
+      "maxRssKiB": 13092,
+      "userSeconds": 0.003534,
+      "systemSeconds": 0.006033
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 11,
+      "label": "candidate",
+      "nanoseconds": 9654120,
+      "maxRssKiB": 13132,
+      "userSeconds": 0.005239,
+      "systemSeconds": 0.004206
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 11,
+      "label": "baseline",
+      "nanoseconds": 9826801,
+      "maxRssKiB": 15104,
+      "userSeconds": 0.007046,
+      "systemSeconds": 0.003543
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 12,
+      "label": "baseline",
+      "nanoseconds": 9589326,
+      "maxRssKiB": 13052,
+      "userSeconds": 0.004338,
+      "systemSeconds": 0.005503
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 12,
+      "label": "candidate",
+      "nanoseconds": 9413995,
+      "maxRssKiB": 13300,
+      "userSeconds": 0.003222,
+      "systemSeconds": 0.006481
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 13,
+      "label": "candidate",
+      "nanoseconds": 9745472,
+      "maxRssKiB": 12932,
+      "userSeconds": 0.002068,
+      "systemSeconds": 0.007194
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 13,
+      "label": "baseline",
+      "nanoseconds": 9614720,
+      "maxRssKiB": 15036,
+      "userSeconds": 0.006197,
+      "systemSeconds": 0.004085
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 14,
+      "label": "baseline",
+      "nanoseconds": 9465339,
+      "maxRssKiB": 12824,
+      "userSeconds": 0.00321,
+      "systemSeconds": 0.005334
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 14,
+      "label": "candidate",
+      "nanoseconds": 9654935,
+      "maxRssKiB": 15404,
+      "userSeconds": 0.003448,
+      "systemSeconds": 0.007008
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 15,
+      "label": "candidate",
+      "nanoseconds": 9648872,
+      "maxRssKiB": 12820,
+      "userSeconds": 0.003871,
+      "systemSeconds": 0.004845
+    },
+    {
+      "mode": "no-frecency",
+      "workers": 4,
+      "pair": 15,
+      "label": "baseline",
+      "nanoseconds": 9485636,
+      "maxRssKiB": 13328,
+      "userSeconds": 0.004801,
+      "systemSeconds": 0.004827
+    }
+  ]
+}

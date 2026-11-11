@@ -1,0 +1,2102 @@
+{
+  "statistic": "Median of five samples per case and GOMAXPROCS setting. Bounds are observed sample minimum and maximum.",
+  "cases": 98,
+  "rows": [
+    {
+      "name": "BenchmarkFrecencyScoreComponents",
+      "baseline": {
+        "count": 5,
+        "ns": 38.18,
+        "minNs": 37.64,
+        "maxNs": 38.62,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 40.55,
+        "minNs": 40.31,
+        "maxNs": 41.07,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.0620743844944998,
+      "deltaNs": 2.3699999999999974
+    },
+    {
+      "name": "BenchmarkFrecencyScoreComponents-4",
+      "baseline": {
+        "count": 5,
+        "ns": 37.44,
+        "minNs": 36.89,
+        "maxNs": 38.45,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 42.76,
+        "minNs": 39.6,
+        "maxNs": 43.33,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.142094017094017,
+      "deltaNs": 5.32
+    },
+    {
+      "name": "BenchmarkFrecencyScoreRebuild",
+      "baseline": {
+        "count": 5,
+        "ns": 803679,
+        "minNs": 724284,
+        "maxNs": 822369,
+        "bytes": 160,
+        "allocs": 1
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 848180,
+        "minNs": 843412,
+        "maxNs": 856067,
+        "bytes": 160,
+        "allocs": 1
+      },
+      "ratio": 1.055371609809389,
+      "deltaNs": 44501
+    },
+    {
+      "name": "BenchmarkFrecencyScoreRebuild-4",
+      "baseline": {
+        "count": 5,
+        "ns": 709486,
+        "minNs": 701231,
+        "maxNs": 732796,
+        "bytes": 160,
+        "allocs": 1
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 805563,
+        "minNs": 766726,
+        "maxNs": 820056,
+        "bytes": 160,
+        "allocs": 1
+      },
+      "ratio": 1.1354177531339589,
+      "deltaNs": 96077
+    },
+    {
+      "name": "BenchmarkFrecencyScoreRebuildMap",
+      "baseline": {
+        "count": 5,
+        "ns": 451073,
+        "minNs": 443999,
+        "maxNs": 454080,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 520680,
+        "minNs": 507957,
+        "maxNs": 524938,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.1543142684221845,
+      "deltaNs": 69607
+    },
+    {
+      "name": "BenchmarkFrecencyScoreRebuildMap-4",
+      "baseline": {
+        "count": 5,
+        "ns": 441666,
+        "minNs": 432284,
+        "maxNs": 452449,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 499130,
+        "minNs": 462628,
+        "maxNs": 507002,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.130107366199798,
+      "deltaNs": 57464
+    },
+    {
+      "name": "BenchmarkBuildResultFrecencyASCII",
+      "baseline": {
+        "count": 5,
+        "ns": 17.23,
+        "minNs": 17.13,
+        "maxNs": 17.59,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 18.56,
+        "minNs": 18.12,
+        "maxNs": 18.57,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.077190946024376,
+      "deltaNs": 1.3299999999999983
+    },
+    {
+      "name": "BenchmarkBuildResultFrecencyASCII-4",
+      "baseline": {
+        "count": 5,
+        "ns": 17.26,
+        "minNs": 16.88,
+        "maxNs": 17.38,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 18.57,
+        "minNs": 17.87,
+        "maxNs": 19.25,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.0758980301274623,
+      "deltaNs": 1.3099999999999987
+    },
+    {
+      "name": "BenchmarkBuildResultFrecencyUnicode",
+      "baseline": {
+        "count": 5,
+        "ns": 25.89,
+        "minNs": 25.31,
+        "maxNs": 26.95,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 28.81,
+        "minNs": 26.91,
+        "maxNs": 31.58,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.1127848590189262,
+      "deltaNs": 2.919999999999998
+    },
+    {
+      "name": "BenchmarkBuildResultFrecencyUnicode-4",
+      "baseline": {
+        "count": 5,
+        "ns": 25.55,
+        "minNs": 24.71,
+        "maxNs": 25.65,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 28.89,
+        "minNs": 25.95,
+        "maxNs": 29.32,
+        "bytes": 0,
+        "allocs": 0
+      },
+      "ratio": 1.1307240704500978,
+      "deltaNs": 3.34
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCII",
+      "baseline": {
+        "count": 5,
+        "ns": 1135150,
+        "minNs": 1129165,
+        "maxNs": 1169114,
+        "bytes": 488563,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1220444,
+        "minNs": 1211109,
+        "maxNs": 1227970,
+        "bytes": 488695,
+        "allocs": 30
+      },
+      "ratio": 1.0751389684182706,
+      "deltaNs": 85294
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCII-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1050226,
+        "minNs": 1048023,
+        "maxNs": 1085765,
+        "bytes": 488407,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1176636,
+        "minNs": 1150048,
+        "maxNs": 1192574,
+        "bytes": 488576,
+        "allocs": 30
+      },
+      "ratio": 1.1203645691498783,
+      "deltaNs": 126410
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicode",
+      "baseline": {
+        "count": 5,
+        "ns": 1786981,
+        "minNs": 1782165,
+        "maxNs": 1809870,
+        "bytes": 495713,
+        "allocs": 154
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2023016,
+        "minNs": 2016471,
+        "maxNs": 2073268,
+        "bytes": 496736,
+        "allocs": 167
+      },
+      "ratio": 1.1320859035434625,
+      "deltaNs": 236035
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicode-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1790514,
+        "minNs": 1782693,
+        "maxNs": 1850134,
+        "bytes": 495505,
+        "allocs": 151
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1908201,
+        "minNs": 1851659,
+        "maxNs": 1933221,
+        "bytes": 495933,
+        "allocs": 157
+      },
+      "ratio": 1.0657280535086573,
+      "deltaNs": 117687
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIICold",
+      "baseline": {
+        "count": 5,
+        "ns": 1172504,
+        "minNs": 1166725,
+        "maxNs": 1207175,
+        "bytes": 488632,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1287139,
+        "minNs": 1238902,
+        "maxNs": 1575570,
+        "bytes": 488835,
+        "allocs": 30
+      },
+      "ratio": 1.0977693892728724,
+      "deltaNs": 114635
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIICold-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1058481,
+        "minNs": 1045915,
+        "maxNs": 1128849,
+        "bytes": 488405,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1190709,
+        "minNs": 1172397,
+        "maxNs": 1219082,
+        "bytes": 488614,
+        "allocs": 30
+      },
+      "ratio": 1.1249224124004116,
+      "deltaNs": 132228
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeCold",
+      "baseline": {
+        "count": 5,
+        "ns": 2130870,
+        "minNs": 2087794,
+        "maxNs": 2198728,
+        "bytes": 497193,
+        "allocs": 174
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2387271,
+        "minNs": 2363880,
+        "maxNs": 2408534,
+        "bytes": 498601,
+        "allocs": 193
+      },
+      "ratio": 1.1203269087274212,
+      "deltaNs": 256401
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeCold-4",
+      "baseline": {
+        "count": 5,
+        "ns": 2203497,
+        "minNs": 2177480,
+        "maxNs": 2275304,
+        "bytes": 497488,
+        "allocs": 178
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2244946,
+        "minNs": 2189061,
+        "maxNs": 2326347,
+        "bytes": 497914,
+        "allocs": 183
+      },
+      "ratio": 1.0188105543143466,
+      "deltaNs": 41449
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIIParallel",
+      "baseline": {
+        "count": 5,
+        "ns": 1186346,
+        "minNs": 1184082,
+        "maxNs": 1223886,
+        "bytes": 488642,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1309305,
+        "minNs": 1298623,
+        "maxNs": 1338373,
+        "bytes": 488847,
+        "allocs": 30
+      },
+      "ratio": 1.103645142310928,
+      "deltaNs": 122959
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIIParallel-4",
+      "baseline": {
+        "count": 5,
+        "ns": 619255,
+        "minNs": 587444,
+        "maxNs": 649511,
+        "bytes": 437735,
+        "allocs": 60
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 695631,
+        "minNs": 633649,
+        "maxNs": 784355,
+        "bytes": 437527,
+        "allocs": 59
+      },
+      "ratio": 1.1233352980597653,
+      "deltaNs": 76376
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeParallel",
+      "baseline": {
+        "count": 5,
+        "ns": 1856834,
+        "minNs": 1850638,
+        "maxNs": 1926855,
+        "bytes": 495930,
+        "allocs": 157
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1928070,
+        "minNs": 1912728,
+        "maxNs": 2076482,
+        "bytes": 496317,
+        "allocs": 162
+      },
+      "ratio": 1.0383642264198092,
+      "deltaNs": 71236
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeParallel-4",
+      "baseline": {
+        "count": 5,
+        "ns": 897698,
+        "minNs": 873644,
+        "maxNs": 933988,
+        "bytes": 434942,
+        "allocs": 125
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1014409,
+        "minNs": 989728,
+        "maxNs": 1035860,
+        "bytes": 437445,
+        "allocs": 129
+      },
+      "ratio": 1.1300114292334393,
+      "deltaNs": 116711
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIIColdParallel",
+      "baseline": {
+        "count": 5,
+        "ns": 1203410,
+        "minNs": 1163029,
+        "maxNs": 1278877,
+        "bytes": 488653,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1309463,
+        "minNs": 1301674,
+        "maxNs": 1320798,
+        "bytes": 488847,
+        "allocs": 30
+      },
+      "ratio": 1.088127072236395,
+      "deltaNs": 106053
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyASCIIColdParallel-4",
+      "baseline": {
+        "count": 5,
+        "ns": 645678,
+        "minNs": 602261,
+        "maxNs": 687082,
+        "bytes": 438649,
+        "allocs": 59
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 688956,
+        "minNs": 643497,
+        "maxNs": 721968,
+        "bytes": 438583,
+        "allocs": 59
+      },
+      "ratio": 1.067027217901183,
+      "deltaNs": 43278
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeColdParallel",
+      "baseline": {
+        "count": 5,
+        "ns": 2207611,
+        "minNs": 2181298,
+        "maxNs": 2304300,
+        "bytes": 497488,
+        "allocs": 178
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2360809,
+        "minNs": 2259165,
+        "maxNs": 2463197,
+        "bytes": 498360,
+        "allocs": 190
+      },
+      "ratio": 1.069395378080649,
+      "deltaNs": 153198
+    },
+    {
+      "name": "BenchmarkMatcherScanFrecencyUnicodeColdParallel-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1065216,
+        "minNs": 1014963,
+        "maxNs": 1197645,
+        "bytes": 435713,
+        "allocs": 131
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1204907,
+        "minNs": 1126978,
+        "maxNs": 1281699,
+        "bytes": 440193,
+        "allocs": 140
+      },
+      "ratio": 1.1311386610790675,
+      "deltaNs": 139691
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCII",
+      "baseline": {
+        "count": 5,
+        "ns": 1211129,
+        "minNs": 1202137,
+        "maxNs": 1221902,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1312553,
+        "minNs": 1297655,
+        "maxNs": 1322522,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0837433502129006,
+      "deltaNs": 101424
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCII-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1143823,
+        "minNs": 1111787,
+        "maxNs": 1164603,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1164291,
+        "minNs": 1141872,
+        "maxNs": 1181304,
+        "bytes": 486585,
+        "allocs": 30
+      },
+      "ratio": 1.0178943770146256,
+      "deltaNs": 20468
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Unicode",
+      "baseline": {
+        "count": 5,
+        "ns": 1956440,
+        "minNs": 1852918,
+        "maxNs": 1975253,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1990748,
+        "minNs": 1935411,
+        "maxNs": 2030349,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.017535932612296,
+      "deltaNs": 34308
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Unicode-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1847567,
+        "minNs": 1823764,
+        "maxNs": 1881529,
+        "bytes": 486585,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2045816,
+        "minNs": 1912696,
+        "maxNs": 2099158,
+        "bytes": 486585,
+        "allocs": 30
+      },
+      "ratio": 1.1073027392240715,
+      "deltaNs": 198249
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCIICold",
+      "baseline": {
+        "count": 5,
+        "ns": 1286640,
+        "minNs": 1279388,
+        "maxNs": 1305724,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1325964,
+        "minNs": 1301175,
+        "maxNs": 1347001,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0305633277373625,
+      "deltaNs": 39324
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCIICold-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1159988,
+        "minNs": 1100074,
+        "maxNs": 1256875,
+        "bytes": 486585,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1205620,
+        "minNs": 1141448,
+        "maxNs": 1210342,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0393383379828067,
+      "deltaNs": 45632
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/UnicodeCold",
+      "baseline": {
+        "count": 5,
+        "ns": 2322152,
+        "minNs": 2300256,
+        "maxNs": 2388884,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2370621,
+        "minNs": 2296197,
+        "maxNs": 2427108,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0208724493487076,
+      "deltaNs": 48469
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/UnicodeCold-4",
+      "baseline": {
+        "count": 5,
+        "ns": 2104101,
+        "minNs": 2082913,
+        "maxNs": 2179430,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2283273,
+        "minNs": 2263437,
+        "maxNs": 2304803,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.085153706975093,
+      "deltaNs": 179172
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCIIFirst",
+      "baseline": {
+        "count": 5,
+        "ns": 1331947,
+        "minNs": 1299929,
+        "maxNs": 1486327,
+        "bytes": 896268,
+        "allocs": 36
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1365834,
+        "minNs": 1340459,
+        "maxNs": 1434759,
+        "bytes": 896268,
+        "allocs": 36
+      },
+      "ratio": 1.0254417030107055,
+      "deltaNs": 33887
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ASCIIFirst-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1107151,
+        "minNs": 1092240,
+        "maxNs": 1140582,
+        "bytes": 896270,
+        "allocs": 36
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1284271,
+        "minNs": 1240307,
+        "maxNs": 2340849,
+        "bytes": 896271,
+        "allocs": 36
+      },
+      "ratio": 1.1599781782250118,
+      "deltaNs": 177120
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/UnicodeFirst",
+      "baseline": {
+        "count": 5,
+        "ns": 3579500,
+        "minNs": 3526692,
+        "maxNs": 3710966,
+        "bytes": 1664269,
+        "allocs": 16036
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 3749320,
+        "minNs": 3691188,
+        "maxNs": 3876160,
+        "bytes": 1664269,
+        "allocs": 16036
+      },
+      "ratio": 1.0474423802207011,
+      "deltaNs": 169820
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/UnicodeFirst-4",
+      "baseline": {
+        "count": 5,
+        "ns": 3281790,
+        "minNs": 3246114,
+        "maxNs": 3344062,
+        "bytes": 1664271,
+        "allocs": 16036
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 3593401,
+        "minNs": 3513594,
+        "maxNs": 3630575,
+        "bytes": 1664273,
+        "allocs": 16036
+      },
+      "ratio": 1.094951535594904,
+      "deltaNs": 311611
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/NoFrecency",
+      "baseline": {
+        "count": 5,
+        "ns": 948161,
+        "minNs": 947055,
+        "maxNs": 953488,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1024186,
+        "minNs": 1022930,
+        "maxNs": 1034120,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0801815303519129,
+      "deltaNs": 76025
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/NoFrecency-4",
+      "baseline": {
+        "count": 5,
+        "ns": 840538,
+        "minNs": 837148,
+        "maxNs": 847232,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 933266,
+        "minNs": 917633,
+        "maxNs": 941232,
+        "bytes": 486585,
+        "allocs": 30
+      },
+      "ratio": 1.1103198189730863,
+      "deltaNs": 92728
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Sparse",
+      "baseline": {
+        "count": 5,
+        "ns": 409462,
+        "minNs": 402212,
+        "maxNs": 436914,
+        "bytes": 19640,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 423032,
+        "minNs": 414088,
+        "maxNs": 462744,
+        "bytes": 19640,
+        "allocs": 23
+      },
+      "ratio": 1.033141048497785,
+      "deltaNs": 13570
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Sparse-4",
+      "baseline": {
+        "count": 5,
+        "ns": 405535,
+        "minNs": 403252,
+        "maxNs": 422191,
+        "bytes": 19640,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 434394,
+        "minNs": 429210,
+        "maxNs": 443729,
+        "bytes": 19640,
+        "allocs": 23
+      },
+      "ratio": 1.0711627849630734,
+      "deltaNs": 28859
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/NoMatch",
+      "baseline": {
+        "count": 5,
+        "ns": 111563,
+        "minNs": 106525,
+        "maxNs": 120622,
+        "bytes": 840,
+        "allocs": 13
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 114267,
+        "minNs": 111515,
+        "maxNs": 116876,
+        "bytes": 840,
+        "allocs": 13
+      },
+      "ratio": 1.0242374263868845,
+      "deltaNs": 2704
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/NoMatch-4",
+      "baseline": {
+        "count": 5,
+        "ns": 106802,
+        "minNs": 106147,
+        "maxNs": 110906,
+        "bytes": 840,
+        "allocs": 13
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 112611,
+        "minNs": 109747,
+        "maxNs": 116285,
+        "bytes": 840,
+        "allocs": 13
+      },
+      "ratio": 1.0543903672215875,
+      "deltaNs": 5809
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/LongQuery",
+      "baseline": {
+        "count": 5,
+        "ns": 5234558,
+        "minNs": 5164079,
+        "maxNs": 5333167,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 5299228,
+        "minNs": 5253164,
+        "maxNs": 5526384,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.0123544337458865,
+      "deltaNs": 64670
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/LongQuery-4",
+      "baseline": {
+        "count": 5,
+        "ns": 4982246,
+        "minNs": 4960804,
+        "maxNs": 5068041,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 5354801,
+        "minNs": 5314042,
+        "maxNs": 5484891,
+        "bytes": 486584,
+        "allocs": 30
+      },
+      "ratio": 1.074776516454627,
+      "deltaNs": 372555
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Parallel",
+      "baseline": {
+        "count": 5,
+        "ns": 1184566,
+        "minNs": 1176372,
+        "maxNs": 1202643,
+        "bytes": 487112,
+        "allocs": 36
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1302049,
+        "minNs": 1284214,
+        "maxNs": 1311593,
+        "bytes": 487112,
+        "allocs": 36
+      },
+      "ratio": 1.0991780956063233,
+      "deltaNs": 117483
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/Parallel-4",
+      "baseline": {
+        "count": 5,
+        "ns": 372634,
+        "minNs": 363752,
+        "maxNs": 402602,
+        "bytes": 407542,
+        "allocs": 70
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 649807,
+        "minNs": 620677,
+        "maxNs": 751851,
+        "bytes": 432657,
+        "allocs": 60
+      },
+      "ratio": 1.7438210147222208,
+      "deltaNs": 277173
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ParallelCold",
+      "baseline": {
+        "count": 5,
+        "ns": 1185590,
+        "minNs": 1182440,
+        "maxNs": 1228746,
+        "bytes": 487112,
+        "allocs": 36
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1311691,
+        "minNs": 1293685,
+        "maxNs": 1336532,
+        "bytes": 487112,
+        "allocs": 36
+      },
+      "ratio": 1.1063613896878348,
+      "deltaNs": 126101
+    },
+    {
+      "name": "BenchmarkMatcherHotPath/ParallelCold-4",
+      "baseline": {
+        "count": 5,
+        "ns": 377612,
+        "minNs": 358895,
+        "maxNs": 480545,
+        "bytes": 408180,
+        "allocs": 70
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 728129,
+        "minNs": 638925,
+        "maxNs": 823575,
+        "bytes": 433818,
+        "allocs": 60
+      },
+      "ratio": 1.928246454032181,
+      "deltaNs": 350517
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 785.6,
+        "minNs": 777,
+        "maxNs": 840.6,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 767.3,
+        "minNs": 752.1,
+        "maxNs": 815,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9767057026476578,
+      "deltaNs": -18.300000000000068
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 711.1,
+        "minNs": 700.3,
+        "maxNs": 741.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 758.8,
+        "minNs": 739.2,
+        "maxNs": 794.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0670791731120797,
+      "deltaNs": 47.69999999999993
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 17303,
+        "minNs": 16658,
+        "maxNs": 18604,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 17541,
+        "minNs": 17341,
+        "maxNs": 17737,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "ratio": 1.0137548402011212,
+      "deltaNs": 238
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 18029,
+        "minNs": 17478,
+        "maxNs": 18140,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 19757,
+        "minNs": 18604,
+        "maxNs": 20163,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "ratio": 1.0958455821176993,
+      "deltaNs": 1728
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 18796,
+        "minNs": 18619,
+        "maxNs": 18984,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 20659,
+        "minNs": 20547,
+        "maxNs": 21484,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "ratio": 1.099116833368802,
+      "deltaNs": 1863
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 19785,
+        "minNs": 19659,
+        "maxNs": 20431,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 21808,
+        "minNs": 21293,
+        "maxNs": 22273,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "ratio": 1.10224917867071,
+      "deltaNs": 2023
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 746.7,
+        "minNs": 739,
+        "maxNs": 763,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 790.5,
+        "minNs": 784.6,
+        "maxNs": 800.1,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0586580956207312,
+      "deltaNs": 43.799999999999955
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 707.3,
+        "minNs": 703.1,
+        "maxNs": 721.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 750.8,
+        "minNs": 706.8,
+        "maxNs": 763.6,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.061501484518592,
+      "deltaNs": 43.5
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=8000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 786.8,
+        "minNs": 773.9,
+        "maxNs": 795.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 825.5,
+        "minNs": 823.1,
+        "maxNs": 831.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0491865785460093,
+      "deltaNs": 38.700000000000045
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=8000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 696.6,
+        "minNs": 690.2,
+        "maxNs": 722,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 726.6,
+        "minNs": 705.1,
+        "maxNs": 767.7,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0430663221360896,
+      "deltaNs": 30
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=8000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 2228845,
+        "minNs": 1847979,
+        "maxNs": 4981207,
+        "bytes": 481814,
+        "allocs": 32
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2152878,
+        "minNs": 2132156,
+        "maxNs": 2166841,
+        "bytes": 481814,
+        "allocs": 32
+      },
+      "ratio": 0.9659164275667442,
+      "deltaNs": -75967
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=8000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 3171108,
+        "minNs": 2271082,
+        "maxNs": 5737033,
+        "bytes": 481815,
+        "allocs": 32
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1910324,
+        "minNs": 1840779,
+        "maxNs": 2006061,
+        "bytes": 482818,
+        "allocs": 32
+      },
+      "ratio": 0.6024153072049265,
+      "deltaNs": -1260784
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=8000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 2647380,
+        "minNs": 2480340,
+        "maxNs": 2888001,
+        "bytes": 487080,
+        "allocs": 35
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2401071,
+        "minNs": 2388108,
+        "maxNs": 2465328,
+        "bytes": 487080,
+        "allocs": 35
+      },
+      "ratio": 0.9069612220383927,
+      "deltaNs": -246309
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=8000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 2566241,
+        "minNs": 2553690,
+        "maxNs": 2643035,
+        "bytes": 487080,
+        "allocs": 35
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2320295,
+        "minNs": 2195897,
+        "maxNs": 2455161,
+        "bytes": 487080,
+        "allocs": 35
+      },
+      "ratio": 0.9041609887769699,
+      "deltaNs": -245946
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=8000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 893.8,
+        "minNs": 862.8,
+        "maxNs": 913,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 789,
+        "minNs": 777.4,
+        "maxNs": 801.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8827478183038712,
+      "deltaNs": -104.79999999999995
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=8000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 880.6,
+        "minNs": 844.6,
+        "maxNs": 890.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 756.5,
+        "minNs": 737.4,
+        "maxNs": 772.8,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.859073359073359,
+      "deltaNs": -124.10000000000002
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 960,
+        "minNs": 798.6,
+        "maxNs": 1013,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 866.9,
+        "minNs": 803.6,
+        "maxNs": 875.3,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9030208333333333,
+      "deltaNs": -93.10000000000002
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 877.7,
+        "minNs": 866,
+        "maxNs": 908.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 752.2,
+        "minNs": 748.2,
+        "maxNs": 886,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.857012646690213,
+      "deltaNs": -125.5
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 16580040,
+        "minNs": 15430684,
+        "maxNs": 19198592,
+        "bytes": 5486193,
+        "allocs": 41
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 16547605,
+        "minNs": 16241575,
+        "maxNs": 16953280,
+        "bytes": 5486193,
+        "allocs": 41
+      },
+      "ratio": 0.9980437321019732,
+      "deltaNs": -32435
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 14433972,
+        "minNs": 14355455,
+        "maxNs": 14596392,
+        "bytes": 5486193,
+        "allocs": 41
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 16008192,
+        "minNs": 14970638,
+        "maxNs": 17247608,
+        "bytes": 5486193,
+        "allocs": 41
+      },
+      "ratio": 1.109063534278714,
+      "deltaNs": 1574220
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 19414369,
+        "minNs": 18144291,
+        "maxNs": 20044606,
+        "bytes": 5542009,
+        "allocs": 44
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 20631230,
+        "minNs": 19142028,
+        "maxNs": 28921825,
+        "bytes": 5542009,
+        "allocs": 44
+      },
+      "ratio": 1.0626783698197968,
+      "deltaNs": 1216861
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 18567814,
+        "minNs": 18072816,
+        "maxNs": 19010344,
+        "bytes": 5542008,
+        "allocs": 44
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 18969767,
+        "minNs": 18113966,
+        "maxNs": 19193192,
+        "bytes": 5542009,
+        "allocs": 44
+      },
+      "ratio": 1.021647836411976,
+      "deltaNs": 401953
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64000/Workers=1",
+      "baseline": {
+        "count": 5,
+        "ns": 788.1,
+        "minNs": 767.7,
+        "maxNs": 820.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 778.6,
+        "minNs": 773.3,
+        "maxNs": 802.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9879456921710443,
+      "deltaNs": -9.5
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64000/Workers=1-4",
+      "baseline": {
+        "count": 5,
+        "ns": 702.6,
+        "minNs": 694.1,
+        "maxNs": 720.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 689.7,
+        "minNs": 685.7,
+        "maxNs": 691.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9816396242527754,
+      "deltaNs": -12.899999999999977
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 778.1,
+        "minNs": 767.6,
+        "maxNs": 794.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 804.6,
+        "minNs": 788.8,
+        "maxNs": 815,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0340573191106541,
+      "deltaNs": 26.5
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 794.4,
+        "minNs": 706.6,
+        "maxNs": 847.7,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 711.3,
+        "minNs": 707.5,
+        "maxNs": 718.1,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8953927492447129,
+      "deltaNs": -83.10000000000002
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 43219,
+        "minNs": 20760,
+        "maxNs": 43673,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 18026,
+        "minNs": 17044,
+        "maxNs": 19004,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "ratio": 0.4170850783220343,
+      "deltaNs": -25193
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 93105,
+        "minNs": 23173,
+        "maxNs": 111341,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 18531,
+        "minNs": 17942,
+        "maxNs": 19084,
+        "bytes": 3071,
+        "allocs": 23
+      },
+      "ratio": 0.19903334944417592,
+      "deltaNs": -74574
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 22677,
+        "minNs": 21689,
+        "maxNs": 23428,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 20180,
+        "minNs": 18819,
+        "maxNs": 20710,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "ratio": 0.8898884332142699,
+      "deltaNs": -2497
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 25342,
+        "minNs": 24221,
+        "maxNs": 26579,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 21210,
+        "minNs": 20369,
+        "maxNs": 22194,
+        "bytes": 3472,
+        "allocs": 26
+      },
+      "ratio": 0.8369505169284193,
+      "deltaNs": -4132
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 944.2,
+        "minNs": 926.1,
+        "maxNs": 972.6,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 773.7,
+        "minNs": 767.7,
+        "maxNs": 799.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.819423850879051,
+      "deltaNs": -170.5
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 863.2,
+        "minNs": 850.8,
+        "maxNs": 892.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 714.9,
+        "minNs": 709.5,
+        "maxNs": 733.8,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8281974050046339,
+      "deltaNs": -148.30000000000007
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=8000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 879.3,
+        "minNs": 868.4,
+        "maxNs": 898.3,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 787.7,
+        "minNs": 775.3,
+        "maxNs": 824.1,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8958262254065735,
+      "deltaNs": -91.59999999999991
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=8000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 874.8,
+        "minNs": 835.4,
+        "maxNs": 879.8,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 693.2,
+        "minNs": 689.5,
+        "maxNs": 698,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.7924096936442616,
+      "deltaNs": -181.5999999999999
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=8000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 2267206,
+        "minNs": 2198400,
+        "maxNs": 2356367,
+        "bytes": 482336,
+        "allocs": 38
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 1841968,
+        "minNs": 1820690,
+        "maxNs": 1948165,
+        "bytes": 483342,
+        "allocs": 38
+      },
+      "ratio": 0.8124396283354931,
+      "deltaNs": -425238
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=8000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 994320,
+        "minNs": 975404,
+        "maxNs": 1049483,
+        "bytes": 420608,
+        "allocs": 68
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 543095,
+        "minNs": 536454,
+        "maxNs": 551458,
+        "bytes": 405194,
+        "allocs": 73
+      },
+      "ratio": 0.5461974012390377,
+      "deltaNs": -451225
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=8000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 2860350,
+        "minNs": 2579913,
+        "maxNs": 3022294,
+        "bytes": 487608,
+        "allocs": 41
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 2226518,
+        "minNs": 2193005,
+        "maxNs": 2271372,
+        "bytes": 487608,
+        "allocs": 41
+      },
+      "ratio": 0.7784075375391123,
+      "deltaNs": -633832
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=8000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 1209374,
+        "minNs": 1151377,
+        "maxNs": 1414536,
+        "bytes": 414080,
+        "allocs": 74
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 649699,
+        "minNs": 642626,
+        "maxNs": 672292,
+        "bytes": 406696,
+        "allocs": 75
+      },
+      "ratio": 0.5372192555818134,
+      "deltaNs": -559675
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=8000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 896.6,
+        "minNs": 893.3,
+        "maxNs": 964.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 779.4,
+        "minNs": 757.2,
+        "maxNs": 789.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8692839616328351,
+      "deltaNs": -117.20000000000005
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=8000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 841.6,
+        "minNs": 806.4,
+        "maxNs": 925.6,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 714,
+        "minNs": 699.2,
+        "maxNs": 747.3,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.848384030418251,
+      "deltaNs": -127.60000000000002
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 970.8,
+        "minNs": 867.9,
+        "maxNs": 1068,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 861.9,
+        "minNs": 807.7,
+        "maxNs": 911.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.8878244746600742,
+      "deltaNs": -108.89999999999998
+    },
+    {
+      "name": "BenchmarkMatcherLoop/Cached/Items=64000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 705.7,
+        "minNs": 696,
+        "maxNs": 720.1,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 702.5,
+        "minNs": 691.2,
+        "maxNs": 732.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9954654952529403,
+      "deltaNs": -3.2000000000000455
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 15574871,
+        "minNs": 15471947,
+        "maxNs": 15644246,
+        "bytes": 5366719,
+        "allocs": 53
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 15638171,
+        "minNs": 15401994,
+        "maxNs": 16201015,
+        "bytes": 5363303,
+        "allocs": 53
+      },
+      "ratio": 1.0040642391195407,
+      "deltaNs": 63300
+    },
+    {
+      "name": "BenchmarkMatcherLoop/StreamFinal/Items=64000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 4211707,
+        "minNs": 4198662,
+        "maxNs": 4646337,
+        "bytes": 4722297,
+        "allocs": 100
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 4278265,
+        "minNs": 4178656,
+        "maxNs": 4700556,
+        "bytes": 4723821,
+        "allocs": 100
+      },
+      "ratio": 1.0158030936150118,
+      "deltaNs": 66558
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 19367923,
+        "minNs": 18884951,
+        "maxNs": 20832541,
+        "bytes": 5371918,
+        "allocs": 63
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 19430366,
+        "minNs": 18805433,
+        "maxNs": 20298764,
+        "bytes": 5282002,
+        "allocs": 62
+      },
+      "ratio": 1.0032240421443228,
+      "deltaNs": 62443
+    },
+    {
+      "name": "BenchmarkMatcherLoop/ScoreRefresh/Items=64000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 5399425,
+        "minNs": 5137178,
+        "maxNs": 5755707,
+        "bytes": 4759740,
+        "allocs": 103
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 5364682,
+        "minNs": 5195162,
+        "maxNs": 5567942,
+        "bytes": 4789641,
+        "allocs": 103
+      },
+      "ratio": 0.9935654259481334,
+      "deltaNs": -34743
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64000/Workers=4",
+      "baseline": {
+        "count": 5,
+        "ns": 769.3,
+        "minNs": 753.1,
+        "maxNs": 791.5,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 782.6,
+        "minNs": 756.5,
+        "maxNs": 793.4,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 1.0172884440400365,
+      "deltaNs": 13.300000000000068
+    },
+    {
+      "name": "BenchmarkMatcherLoop/NoFrecency/Items=64000/Workers=4-4",
+      "baseline": {
+        "count": 5,
+        "ns": 700,
+        "minNs": 690.5,
+        "maxNs": 793.9,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "candidate": {
+        "count": 5,
+        "ns": 693.1,
+        "minNs": 690.2,
+        "maxNs": 717.1,
+        "bytes": 96,
+        "allocs": 3
+      },
+      "ratio": 0.9901428571428572,
+      "deltaNs": -6.899999999999977
+    }
+  ],
+  "suspects": [
+    "BenchmarkFrecencyScoreComponents-4",
+    "BenchmarkFrecencyScoreRebuild-4",
+    "BenchmarkFrecencyScoreRebuildMap",
+    "BenchmarkFrecencyScoreRebuildMap-4",
+    "BenchmarkBuildResultFrecencyUnicode",
+    "BenchmarkBuildResultFrecencyUnicode-4",
+    "BenchmarkMatcherScanFrecencyASCII-4",
+    "BenchmarkMatcherScanFrecencyUnicode",
+    "BenchmarkMatcherScanFrecencyASCIICold-4",
+    "BenchmarkMatcherScanFrecencyUnicodeCold",
+    "BenchmarkMatcherScanFrecencyASCIIParallel",
+    "BenchmarkMatcherScanFrecencyASCIIParallel-4",
+    "BenchmarkMatcherScanFrecencyUnicodeParallel-4",
+    "BenchmarkMatcherScanFrecencyUnicodeColdParallel-4",
+    "BenchmarkMatcherHotPath/Unicode-4",
+    "BenchmarkMatcherHotPath/ASCIIFirst-4",
+    "BenchmarkMatcherHotPath/NoFrecency-4",
+    "BenchmarkMatcherHotPath/Parallel-4",
+    "BenchmarkMatcherHotPath/ParallelCold",
+    "BenchmarkMatcherHotPath/ParallelCold-4",
+    "BenchmarkMatcherLoop/ScoreRefresh/Items=64/Workers=1-4",
+    "BenchmarkMatcherLoop/StreamFinal/Items=64000/Workers=1-4"
+  ],
+  "allocationChanges": [
+    "BenchmarkMatcherScanFrecencyUnicode",
+    "BenchmarkMatcherScanFrecencyUnicode-4",
+    "BenchmarkMatcherScanFrecencyUnicodeCold",
+    "BenchmarkMatcherScanFrecencyUnicodeCold-4",
+    "BenchmarkMatcherScanFrecencyUnicodeParallel",
+    "BenchmarkMatcherScanFrecencyUnicodeParallel-4",
+    "BenchmarkMatcherScanFrecencyUnicodeColdParallel",
+    "BenchmarkMatcherScanFrecencyUnicodeColdParallel-4",
+    "BenchmarkMatcherHotPath/Parallel-4",
+    "BenchmarkMatcherHotPath/ParallelCold-4",
+    "BenchmarkMatcherLoop/StreamFinal/Items=8000/Workers=4-4",
+    "BenchmarkMatcherLoop/ScoreRefresh/Items=8000/Workers=4-4"
+  ]
+}
