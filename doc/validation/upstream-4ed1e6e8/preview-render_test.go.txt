@@ -1,0 +1,127 @@
+package fzf
+
+import (
+	"strings"
+	"syscall"
+	"testing"
+
+	"github.com/junegunn/fzf/src/tui"
+)
+
+type benchPreviewWindow struct {
+	tui.Window
+	row, col, bytes int
+}
+
+func (*benchPreviewWindow) Width() int              { return 64 }
+func (*benchPreviewWindow) Height() int             { return 20 }
+func (*benchPreviewWindow) EraseMaybe() bool        { return false }
+func (*benchPreviewWindow) DrawBorder()             {}
+func (w *benchPreviewWindow) Erase()                { w.Move(0, 0) }
+func (w *benchPreviewWindow) X() int                { return w.col }
+func (w *benchPreviewWindow) Y() int                { return w.row }
+func (w *benchPreviewWindow) Move(y, x int)         { w.row, w.col = y, x }
+func (w *benchPreviewWindow) MoveAndClear(y, x int) { w.Move(y, x) }
+func (w *benchPreviewWindow) FinishFill()           { w.Move(w.Height()-1, 0) }
+
+func (w *benchPreviewWindow) Fill(s string) tui.FillReturn {
+	if s == "\n" {
+		w.Move(w.row+1, 0)
+		return tui.FillContinue
+	}
+	w.col += len([]rune(s))
+	w.bytes += len(s)
+	return tui.FillContinue
+}
+
+func (w *benchPreviewWindow) CFill(_, _, _ tui.Color, _ tui.Attr, s string) tui.FillReturn {
+	return w.Fill(s)
+}
+
+func (w *benchPreviewWindow) CPrint(_ tui.ColorPair, s string) {
+	w.Fill(s)
+}
+
+type benchPreviewRenderer struct {
+	tui.Renderer
+	bytes int
+}
+
+func (r *benchPreviewRenderer) PassThrough(s string) { r.bytes += len(s) }
+
+func previewProcessCPU(b *testing.B) int64 {
+	b.Helper()
+	var usage syscall.Rusage
+	if err := syscall.Getrusage(syscall.RUSAGE_SELF, &usage); err != nil {
+		b.Fatal(err)
+	}
+	return usage.Utime.Nano() + usage.Stime.Nano()
+}
+
+func BenchmarkPreviewRenderArea(b *testing.B) {
+	const kitty = "\x1b_Ga=T,U=1,f=32;AAAA\x1b\\"
+	const sixel = "\x1bP0;1;0q#0~~-~~\x1b\\"
+	const iterm = "\x1b]1337;File=inline=1:AAAA\a"
+	wrap := func(s string) string {
+		return "\x1bPtmux;" + strings.ReplaceAll(s, "\x1b", "\x1b\x1b") + "\x1b\\"
+	}
+	rows := strings.Split(strings.Repeat("preview placeholder\n", 12), "\n")[:12]
+	for _, tc := range []struct {
+		name     string
+		sequence string
+		pxHeight int
+		header   int
+	}{
+		{"PlainHeader", "", 0, 1},
+		{"KittyNative", kitty, 0, 1},
+		{"KittyPopup", wrap(kitty), 0, 1},
+		{"KittyKnownHeight", wrap(kitty), 480, 1},
+		{"SixelNative", sixel, 480, 0},
+		{"SixelWrapped", wrap(sixel), 480, 1},
+		{"SixelPopup", wrap(sixel), 0, 0},
+		{"ITermNative", iterm, 480, 0},
+		{"ITermWrapped", wrap(iterm), 480, 1},
+		{"ITermPopup", wrap(iterm), 0, 0},
+		{"MixedKnownHeight", strings.Repeat(wrap(kitty)+wrap(sixel), 4), 480, 0},
+	} {
+		lines := rows
+		if tc.sequence != "" {
+			lines = append([]string{tc.sequence}, rows...)
+		}
+		for _, mode := range []string{"First", "Repeat", "Replace"} {
+			b.Run(tc.name+"/"+mode, func(b *testing.B) {
+				window := &benchPreviewWindow{}
+				renderer := &benchPreviewRenderer{}
+				term := &Terminal{pwindow: window, tui: renderer, theme: tui.EmptyTheme,
+					activePreviewOpts: &previewOpts{headerLines: tc.header}}
+				term.termSize.PxHeight = tc.pxHeight
+				term.termSize.Lines = 24
+				term.previewer.lines = lines
+				term.previewer.version = 1
+				term.renderPreviewArea(false)
+				if window.bytes == 0 && renderer.bytes == 0 {
+					b.Fatal("empty frame")
+				}
+				initial := term.previewed
+				initial.version = 1
+				scrollable := term.previewer.scrollable
+				if mode == "First" {
+					initial = previewed{}
+					scrollable = false
+				} else if mode == "Replace" {
+					term.previewer.version = 2
+				}
+				b.ReportAllocs()
+				startCPU := previewProcessCPU(b)
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					term.previewed = initial
+					term.previewer.scrollable = scrollable
+					term.renderPreviewArea(mode == "Repeat")
+				}
+				b.StopTimer()
+				b.ReportMetric(float64(previewProcessCPU(b)-startCPU)/float64(b.N), "cpu-ns/op")
+			})
+		}
+	}
+}
