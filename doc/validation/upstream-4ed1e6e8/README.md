@@ -42,6 +42,17 @@ Ruby 3.4.13 used the locked gems and seed 4972. The tmux suite calls
 on this host. Both trees reproduced the same error. A temporary executable
 that calls the shell built-in allowed the suite to run on both trees.
 
+## Review follow-up
+
+GPT-6.2 Sol approved `1e67d3bc` in round two.
+
+- S1 resolved. The popup probe waits for the full forwarded Kitty command.
+  Five paired runs and the reviewer’s replay confirmed command forwarding
+  and selection on both builds, with the placeholder visible on the merge.
+- S2 resolved. The preview test covers bare and wrapped iTerm at a known
+  pixel height. The baseline fails the wrapped case, and the merge passes
+  both cases. `make test` and the focused `tcell` preview tests passed.
+
 ## Performance
 
 The main run used eight alternating baseline and merge pairs across 33 cases.
