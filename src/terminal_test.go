@@ -625,21 +625,26 @@ func (r *previewTextRenderer) PassThrough(seq string) {
 	r.sequences = append(r.sequences, seq)
 }
 
-func TestPreviewWrappedImageWithUnknownPixelHeight(t *testing.T) {
+func TestPreviewWrappedImageReservation(t *testing.T) {
 	for _, tc := range []struct {
 		name, sequence string
+		pixelHeight    int
 		reserveWindow  bool
 	}{
-		{"Kitty placeholder", "\x1bPtmux;\x1b\x1b_Ga=T,U=1,f=32;AAAA\x1b\x1b\\\x1b\\", false},
-		{"Sixel", "\x1bP0;1;0q#0~~\x1b\\", true},
-		{"wrapped Sixel", "\x1bPtmux;\x1b\x1bP0;1;0q#0~~\x1b\x1b\\\x1b\\", true},
-		{"iTerm", "\x1b]1337;File=inline=1:AAAA\a", true},
-		{"wrapped iTerm", "\x1bPtmux;\x1b\x1b]1337;File=inline=1:AAAA\a\x1b\\", true},
+		{"Kitty placeholder", "\x1bPtmux;\x1b\x1b_Ga=T,U=1,f=32;AAAA\x1b\x1b\\\x1b\\", 0, false},
+		{"Sixel", "\x1bP0;1;0q#0~~\x1b\\", 0, true},
+		{"wrapped Sixel", "\x1bPtmux;\x1b\x1bP0;1;0q#0~~\x1b\x1b\\\x1b\\", 0, true},
+		{"iTerm", "\x1b]1337;File=inline=1:AAAA\a", 0, true},
+		{"wrapped iTerm", "\x1bPtmux;\x1b\x1b]1337;File=inline=1:AAAA\a\x1b\\", 0, true},
+		{"iTerm with pixel height", "\x1b]1337;File=inline=1:AAAA\a", 480, true},
+		{"wrapped iTerm with pixel height", "\x1bPtmux;\x1b\x1b]1337;File=inline=1:AAAA\a\x1b\\", 480, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			window := &previewTextWindow{}
 			renderer := &previewTextRenderer{}
 			terminal := &Terminal{pwindow: window, tui: renderer, theme: tui.EmptyTheme, activePreviewOpts: &previewOpts{}}
+			terminal.termSize.Lines = 24
+			terminal.termSize.PxHeight = tc.pixelHeight
 			const placeholder = "preview placeholder"
 
 			terminal.renderPreviewText(3, []string{tc.sequence, placeholder}, 0, false)

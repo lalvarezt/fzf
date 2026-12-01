@@ -11,7 +11,8 @@ delete env.FZF_DEFAULT_OPTS_FILE;
 env.FZF_DEFAULT_OPTS = '';
 
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
-const sequence = '\x1bPtmux;\x1b\x1b_Ga=T,U=1,f=32;AAAA\x1b\x1b\\\x1b\\';
+const kittyCommand = '\x1b_Ga=T,U=1,f=32;AAAA\x1b\\';
+const sequence = '\x1bPtmux;' + kittyCommand.replaceAll('\x1b', '\x1b\x1b') + '\x1b\\';
 const fixture = path.join(root, 'kitty.preview');
 const marker = 'PREVIEW_PLACEHOLDER_4972';
 fs.writeFileSync(fixture, sequence + '\n' + marker + '\n');
@@ -51,7 +52,7 @@ async function probe(revision, expected) {
       quote('cat ' + quote(fixture)) + ' > ' + quote(result);
     tmux('send-keys', '-l', '-t', pane, command);
     tmux('send-keys', '-t', pane, 'Enter');
-    await until(() => output.includes('popup-entry') && output.includes('1/1'), 'fzf popup contents');
+    await until(() => output.includes(kittyCommand), 'forwarded Kitty command');
     if (expected) await until(() => output.includes(marker), 'Kitty placeholder');
     else await delay(1000);
     hasMarker = output.includes(marker);
@@ -65,7 +66,7 @@ async function probe(revision, expected) {
   }
   console.log(revision, JSON.stringify({
     placeholder: hasMarker,
-    kittyPayload: output.includes('_Ga=T,U=1,f=32;AAAA'),
+    kittyPayload: output.includes(kittyCommand),
     selected: fs.readFileSync(result, 'utf8').trim(),
   }));
   if (hasMarker !== expected) throw new Error('unexpected placeholder visibility');
