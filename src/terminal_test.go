@@ -14,7 +14,7 @@ import (
 )
 
 func replacePlaceholderTest(template string, stripAnsi bool, delimiter Delimiter, printsep string, forcePlus bool, query string, allItems [3][]*Item) string {
-	replaced, _ := replacePlaceholder(replacePlaceholderParams{
+	replaced, tempFiles := replacePlaceholder(replacePlaceholderParams{
 		template:   template,
 		stripAnsi:  stripAnsi,
 		delimiter:  delimiter,
@@ -26,6 +26,7 @@ func replacePlaceholderTest(template string, stripAnsi bool, delimiter Delimiter
 		prompt:     "prompt",
 		executor:   util.NewExecutor(""),
 	})
+	removeFiles(tempFiles)
 	return replaced
 }
 
@@ -194,10 +195,15 @@ func TestReplacePlaceholder(t *testing.T) {
 	templateToOutput[`{+}`] = `{{.O}}1a 1b 1c 1d 1e 1f{{.O}} {{.O}}2a 2b 2c 2d 2e 2f{{.O}} {{.O}}3a 3b 3c 3d 3e 3f{{.O}} {{.O}}4a 4b 4c 4d 4e 4f{{.O}} {{.O}}5a 5b 5c 5d 5e 5f{{.O}} {{.O}}6a 6b 6c 6d 6e 6f{{.O}} {{.O}}7a 7b 7c 7d 7e 7f{{.O}}`
 	templateToOutput[`{n}`] = `0`
 	templateToOutput[`{+n}`] = `0 0 0 0 0 0 0`
+	templateToOutput[`${nr} ${rn}`] = `${nr} ${rn}`
 	templateToFile[`{f}`] = `1a 1b 1c 1d 1e 1f{{.S}}`
 	templateToFile[`{+f}`] = `1a 1b 1c 1d 1e 1f{{.S}}2a 2b 2c 2d 2e 2f{{.S}}3a 3b 3c 3d 3e 3f{{.S}}4a 4b 4c 4d 4e 4f{{.S}}5a 5b 5c 5d 5e 5f{{.S}}6a 6b 6c 6d 6e 6f{{.S}}7a 7b 7c 7d 7e 7f{{.S}}`
 	templateToFile[`{nf}`] = `0{{.S}}`
 	templateToFile[`{+nf}`] = `0{{.S}}0{{.S}}0{{.S}}0{{.S}}0{{.S}}0{{.S}}0{{.S}}`
+	templateToFile[`{rf}`] = templateToFile[`{f}`]
+	for _, flags := range []string{"rnf", "rfn", "nrf", "nfr", "frn", "fnr"} {
+		templateToFile["{+"+flags+"}"] = templateToFile[`{+nf}`]
+	}
 
 	// II. token type placeholders
 	templateToOutput[`{..}`] = templateToOutput[`{}`]
@@ -219,6 +225,7 @@ func TestReplacePlaceholder(t *testing.T) {
 	templateToOutput[`{+-1}`] = `{{.O}}1f{{.O}} {{.O}}2f{{.O}} {{.O}}3f{{.O}} {{.O}}4f{{.O}} {{.O}}5f{{.O}} {{.O}}6f{{.O}} {{.O}}7f{{.O}}`
 	templateToOutput[`{s1}`] = `{{.O}}1a {{.O}}`
 	templateToFile[`{f1}`] = `1a{{.S}}`
+	templateToFile[`{fr1}`] = templateToFile[`{f1}`]
 	templateToOutput[`{+s1..2}`] = `{{.O}}1a 1b {{.O}} {{.O}}2a 2b {{.O}} {{.O}}3a 3b {{.O}} {{.O}}4a 4b {{.O}} {{.O}}5a 5b {{.O}} {{.O}}6a 6b {{.O}} {{.O}}7a 7b {{.O}}`
 	templateToFile[`{+sf1..2}`] = `1a 1b {{.S}}2a 2b {{.S}}3a 3b {{.S}}4a 4b {{.S}}5a 5b {{.S}}6a 6b {{.S}}7a 7b {{.S}}`
 
@@ -241,12 +248,29 @@ func TestReplacePlaceholder(t *testing.T) {
 		result = replacePlaceholderTest(giveTemplate, stripAnsi, Delimiter{}, printsep, forcePlus, query, items3)
 		checkFormat(wantOutput)
 	}
+	executor := util.NewExecutor("")
 	for giveTemplate, wantOutput := range templateToFile {
-		path := replacePlaceholderTest(giveTemplate, stripAnsi, Delimiter{}, printsep, forcePlus, query, items3)
-
-		data, err := readFile(path)
+		replaced, files := replacePlaceholder(replacePlaceholderParams{
+			template: giveTemplate,
+			printsep: printsep,
+			allItems: items3,
+			executor: executor,
+		})
+		defer removeFiles(files)
+		if len(files) != 1 {
+			t.Errorf("%s: expected one temporary file, got %d", giveTemplate, len(files))
+			continue
+		}
+		wantPath := files[0]
+		if !strings.Contains(giveTemplate, "r") {
+			wantPath = executor.QuoteEntry(wantPath)
+		}
+		if replaced != wantPath {
+			t.Errorf("%s: expected %q, got %q", giveTemplate, wantPath, replaced)
+		}
+		data, err := readFile(files[0])
 		if err != nil {
-			t.Errorf("Cannot read the content of the temp file %s.", path)
+			t.Fatal(err)
 		}
 		result = string(data)
 
@@ -447,7 +471,7 @@ func TestPowershellCommands(t *testing.T) {
 		// to explorer, which will prompt user to pick editing program for the fzf-preview file
 		// the temp file contains: `cat "C:\test.txt"`
 		// TODO this should actually work
-		{give{`powershell -NoProfile -Command {f}`, ``, newItems(`cat "C:\test.txt"`)}, want{match: `^powershell -NoProfile -Command .*\fzf-temp-[0-9]+$`}},
+		{give{`powershell -NoProfile -Command {f}`, ``, newItems(`cat "C:\test.txt"`)}, want{match: `^powershell -NoProfile -Command '.*\fzf-temp-[0-9]+'$`}},
 	}
 
 	// to force powershell-style escaping we temporarily set environment variable that fzf honors
@@ -549,9 +573,76 @@ func TestExtractPassthroughs(t *testing.T) {
 		}
 		garbage := "\x1bPtmux;\x1b]1337;\x1b_Ga=\x1b]1337;bar\x1b."
 		line = strings.Repeat("foo"+middle+middle+"baz", 3) + garbage
-		passthroughs, result := extractPassThroughs(line)
-		if result != "foobazfoobazfoobaz"+garbage || len(passthroughs) != 6 {
+		passthroughs, result, first := extractPassThroughs(line)
+		if result != "foobazfoobazfoobaz"+garbage || len(passthroughs) != 6 || first != 3 {
 			t.Error("failed to extract passthroughs")
+		}
+	}
+}
+
+func TestImageColumns(t *testing.T) {
+	term := Terminal{termSize: tui.TermSize{Lines: 24, Columns: 80, PxWidth: 800, PxHeight: 480}}
+	sixel := "\x1bP0;1;0q\"1;1;95;60#0~\x1b\\"
+	for _, tc := range []struct {
+		given string
+		cols  int
+	}{
+		{sixel, 10},
+		{"\x1bPtmux;" + strings.ReplaceAll(sixel, "\x1b", "\x1b\x1b") + "\x1b\\", 10},
+		{"\x1bP0;1;0q#0~\x1b\\", 1},
+		{"\x1b]1337;File=inline=1:AAAA\a", 1},
+		{"\x1b]1337;File=inline=1;width=8;height=2:AAAA\a", 8},
+		{"\x1b]1337;File=width=8;inline=1:AAAA\a", 8},
+		{"\x1b]1337;MultipartFile=width=8;inline=1\a", 8},
+		{"\x1b]1337;File=inline=1;width=80px:AAAA\a", 1},
+		{"\x1b]1337;File=inline=1;width=50%:AAAA\a", 1},
+		{"\x1bPtmux;\x1b\x1b]1337;File=inline=1;width=8:AAAA\a\x1b\\", 8},
+		{"\x1b_Ga=T,f=32,s=80,v=40,c=8,r=2,m=1;AAAA\x1b\\", 8},
+		{"\x1b_Ga=T,f=32,s=80,v=40,m=1;c=8\x1b\\", 1},
+		{"\x1bPtmux;\x1b\x1b_Ga=T,U=1,c=8,r=2,m=1\x1b\x1b\\\x1b\\", 8},
+	} {
+		if actual := term.imageColumns(tc.given); actual != tc.cols {
+			t.Errorf("%q: expected %d, got %d", tc.given, tc.cols, actual)
+		}
+	}
+	term.termSize.PxWidth = 0
+	if actual := term.imageColumns(sixel); actual != 1 {
+		t.Errorf("expected 1 without pixel size, got %d", actual)
+	}
+}
+
+func TestIsSafePassThrough(t *testing.T) {
+	for _, seq := range []string{
+		"\x1b_Ga=T,f=100,m=1;iVBORw0KGgo=\x1b\\",
+		"\x1b_Gm=0;AAAA\x1b\\\r",
+		"\x1bP0;1;0q#0;2;0;0;0#0~~@@vv@@~~@-\x1b\\",
+		"\x1b]1337;File=inline=1;size=4:AAAA\a",
+		"\x1b]1337;File=inline=1:AAAA\x1b\\",
+		"\x1bPtmux;\x1b\x1b_Ga=T,U=1,f=32;AAAA\x1b\x1b\\\x1b\\",
+		"\x1bPtmux;\x1b\x1bP0;1;0q#0~~\x1b\x1b\\\x1b\\",
+		"\x1bPtmux;\x1b\x1b]1337;File=inline=1:AAAA\a\x1b\\",
+	} {
+		if !isSafePassThrough(seq) {
+			t.Errorf("should be safe: %q", seq)
+		}
+	}
+	for _, seq := range []string{
+		"\x1b_G\x1b[1;1H\x1b[2KFAKE\x1b\\",
+		"\x1b_G\x1b[5n\x1b\\",
+		"\x1b_Ga=T;AA\x18\rFAKE\x1b\\",
+		"\x1bP0;1;0q#0~~\x1b[5n\x1b\\",
+		"\x1b]1337;File=inline=1:AA\x1b[5n\a",
+		"\x1b]1337;File=inline=1:AA\u009b5n\a",
+		"\x1b_Ga=T;AA\x9b5n\x1b\\", // Raw C1 byte
+		"\x1bP0;1;0q#0~~é\x1b\\",
+		// Single ESC inside the tmux wrapper
+		"\x1bPtmux;\x1b\x1b_GAA\x1b[5n\x1b\x1b\\\x1b\\",
+		// Not an image
+		"\x1bPtmux;\x1b\x1b]52;c;Zm9v\a\x1b\\",
+		"\x1bPtmux;\x1b\x1bbar\x1b\\",
+	} {
+		if isSafePassThrough(seq) {
+			t.Errorf("should not be safe: %q", seq)
 		}
 	}
 }

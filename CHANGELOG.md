@@ -1,14 +1,91 @@
 CHANGELOG
 =========
 
-0.75.1
+0.76.1
 ------
+- Fixed spaces before an image in the preview window being ignored, e.g. with `chafa --align hcenter` (#4984)
+    - The image is moved left if needed, so that it stays inside the preview window
+    - To center an image with chafa in a preview window narrower than the terminal, set `--view-size` to the size of the preview window
+      ```sh
+      fzf --preview 'chafa --view-size ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} --align hcenter {}'
+      ```
+- Fixed the preview window showing a scroll indicator after a full-height image when only blank lines or escape sequences follow it (e.g. `chafa -f iterm`)
+- `wait` now groups list and preview updates for actions before and after it (#4989)
+    - e.g. `seq 100 | fzf --bind 'space:reload-sync(seq 10000)+change-query(99)+wait+first'` shows the output of `seq 10000` filtered by `99`, with the cursor on the first match, in a single update
+    - Previously, the current list filtered by `99` was shown while the command was running, and the preview command was triggered for it
+    - The info line is still updated, and items from a streamed input (the initial input or `reload`) are still shown as they arrive
+    - Resizing the terminal or changing the layout while waiting for `reload-sync` preserves the displayed list and cursor position
+    - With `--track` and `--id-nth`, fzf keeps looking for the tracked item if you cancel `wait`
+- Fixed actions that use `{}` being skipped when the cursor was past the end of a shorter result list
+    - This affected actions run when `wait` completed or was cancelled, and bindings for `result`, `result-final`, `load`, and `one`
+    - Pressing Space in `seq 20 | fzf --bind 'space:last+reload-sync(seq 10)+wait+preview(echo {})'` now previews `10`
+- Fixed a crash in `wait+page-up` with `--track --wrap` when the `result` event was bound
+- Fixed `--walker-skip` ignoring multi-component patterns such as `target/build` on MSYS2 and Git Bash (#4995) (@PohpeDJH)
+- Fixed `{f}`, `{+f}`, and other file placeholders failing when the temporary file path contains spaces or shell metacharacters (#4980)
+    - fzf now quotes the path automatically. If you already quote the placeholder, remove the surrounding quotes or use the `r` flag (e.g. `{+rf}`) to get the unquoted path.
+- [fish] Fixed the default value of `nth` for CTRL-R (#4992)
+- [vim] Fixed `fzf#run` with a list source failing on Windows with Neovim 0.13 (#4988) (@DanSM-5)
+- [vim] Fixed two issues on Windows with Neovim 0.13
+    - Selecting the file open in the current window ran `:edit` on it, which fails with E37 when the buffer has unsaved changes
+    - The `:FZF` prompt showed mixed path separators, e.g. `~/g/fzf\`
+
+0.76.0
+------
+- Added `toggle-zoom` action to switch between the `--height` area and full screen (#4983)
+    - Bound to `alt-z` by default
+    - Uses the alternate screen, so the content of the original screen is not changed
+    - In a floating pane (`--popup` on tmux 3.7 or above, or on Zellij), zooms the pane to the whole window
+    - Does nothing in other cases
+- Added `--spinner=CHARS` to change the spinner animation and `--no-spinner` to hide it (#4977)
+    ```sh
+    # Moon phase spinner
+    fzf --bind 'start:reload:sleep 10' --spinner 🌑🌒🌓🌔🌕🌖🌗🌘
+
+    # Hide the spinner but keep its space
+    fzf --bind 'start:reload:sleep 10' --spinner ' '
+
+    # Hide the spinner and use its space for the info
+    fzf --bind 'start:reload:sleep 10' --no-spinner
+    ```
+- A query term with a precomposed character, such as `ü` or a Hangul syllable, now also matches its decomposed form (NFD), and the other way around (#3212)
+    - Candidates that mix both forms within the matched text may not match
+    - Ranking between NFC and NFD candidates may not be equal
+    - `--literal` disables it
 - Fixed `--info inline-right:PREFIX` leaving part of the previous output when the info gets shorter (#4953)
 - Fixed a one-line picker overwriting the line above it, e.g. `--height=~50%` with inline info and empty input (#4958) (@nhooyr)
 - [vim] Fixed the popup window being cropped on Windows when the first redraw after starting the terminal is delayed (#4957) (@FanXiangTM)
 - Fixed a character under the cursor being erased on Terminal.app when fzf starts (#4963) (@nhooyr)
 - [bash] Fixed CTRL-R showing the oldest history entry with an extra empty line and not removing it as a duplicate (#4962) (@GladTechInfo)
 - Fixed Kitty image preview showing nothing in a tmux popup when the image command is wrapped for tmux (#4972) (@jipeng6036-del)
+- Fixed mouse clicks selecting the wrong item in `--height` mode after a terminal resize, and mouse input being disabled after CTRL-Z (#4956)
+- Fixed input sometimes being echoed by the terminal instead of being read by fzf after resuming from CTRL-Z
+- Fixed a key sometimes being handled only after the next key was pressed
+- Fixed mouse input not working after a long-running `execute-silent` or `--info-command`, and mouse reporting staying on while fzf was suspended with CTRL-Z in `--height` mode
+- Fixed `--preview-window follow` not scrolling to the end when the new preview command takes a while to print its first line
+- [fish] Improved CTRL-R and fixed known issues (@bitraid)
+    - History is no longer automatically merged on start - shell sessions maintain separate histories
+    - Automatic selection/transformation of command list prefix, according to terminal size/resize
+    - Fixed wrong or missing syntax highlighting colors for preview and reloaded list on some systems (#4964)
+    - Fixed an error when the value of `$fish_color_comment` starts with `#` (#4955)
+    - Fixed an error when the cursor is on the first line of a multiline command when CTRL-R is pressed (#4969)
+    - Fixed deleted history items remaining in memory until next invocation (or history merge) (#4967)
+- [fish] Fixed SHIFT-TAB completion overwriting a global variable named `list` (#4970) (@nhooyr)
+- [fish] Fixed the option prefix (e.g. `--file=`) being dropped after a quoted argument containing ` -- ` (#4966) (@nhooyr)
+- [fish] Fixed SHIFT-TAB completion splitting quoted arguments before the current token (#4968) (@nhooyr)
+- [fish] Improved ALT-C (#4982) (@bitraid)
+    - Draw new prompt after changing directory
+    - Fixed error message position/visibility (depending on prompt) when failing to change directory
+    - The last command line token containing the root search path, is preserved when the directory change fails
+    - The custom command is executed in the active shell instead of a subshell
+- Security fixes
+    - fzf-tmux uses `LINES` and `COLUMNS` only when they are numeric, and accepts a letter only for `-x` and `-y`
+    - `install` builds in a private temporary `GOPATH`
+    - `--tmux` proxy mode no longer splits the `become` command on a NUL character
+    - Hyperlinks with control characters, and image sequences in the preview with control characters, are ignored
+    - `fzf-preview.sh` no longer reads a file name starting with `-` as an option
+    - `--tmux` and fzf-tmux escape the current directory passed to tmux, which could run a command through tmux format expansion
+    - Placeholders are quoted for Nushell when it is the child shell, so a single quote in an item no longer ends the quoted string
+    - Reported by @manus-use, @manus-pi, @gosusnkr, @w116tjb, and @rix4uni
 
 0.75.0
 ------

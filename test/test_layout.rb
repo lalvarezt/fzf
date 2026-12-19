@@ -174,6 +174,100 @@ class TestLayout < TestInteractive
     tmux.until { assert_block(before, it) }
   end
 
+  def test_height_mouse_after_resize
+    assert system('tmux', 'resize-window', '-t', tmux.win, '-x', '80', '-y', '40')
+    # Start near the bottom so that shrinking the window moves fzf up
+    tmux.send_keys "printf '\\033[H\\033[2J'; seq 34; seq 100 | #{fzf('--height=40%')}", :Enter
+    tmux.until { |lines| assert_includes lines, '  14' }
+
+    assert system('tmux', 'resize-window', '-t', tmux.win, '-x', '80', '-y', '35')
+    lines = tmux.until do |lines|
+      assert_includes lines, '  12'
+      refute_includes lines, '  14'
+    end
+    tmux.click(3, lines.index('  4') + 1)
+    tmux.until { |lines| assert_includes lines, '> 4' }
+    tmux.send_keys :Enter
+    assert_equal '4', fzf_output
+  end
+
+  def test_height_mouse_after_suspend
+    tmux.send_keys "seq 100 | #{fzf('--height=40%')}", :Enter
+    tmux.until { |lines| assert_includes lines, '  4' }
+    tmux.send_keys 'C-z'
+    tmux.until { |lines| refute_includes lines, '  4' }
+    # The shell prints lines while fzf is stopped, which moves fzf down
+    tmux.send_keys 'fg', :Enter
+    # Raw rows, not joined: the click needs screen rows, and fzf can draw over
+    # wrapped lines from the shell
+    rows = -> { IO.popen(%W[tmux capture-pane -p -t #{tmux.win}], &:readlines).map(&:rstrip) }
+    tmux.until { assert_includes rows.call, '  4' }
+    tmux.click(3, rows.call.index('  4') + 1)
+    tmux.until { assert_includes rows.call, '> 4' }
+    tmux.send_keys :Enter
+    assert_equal '4', fzf_output
+  end
+
+  def test_height_toggle_zoom
+    tmux.send_keys "printf '\\033[H\\033[2J'; echo above; seq 100 | #{fzf('--height=5')}", :Enter
+    tmux.until do |lines|
+      assert_includes lines, 'above'
+      assert_includes lines, '  3'
+      refute_includes lines, '  4'
+    end
+
+    tmux.send_keys 'M-z'
+    lines = tmux.until do |lines|
+      refute_includes lines, 'above'
+      assert_includes lines, '  10'
+    end
+    tmux.click(3, lines.index('  10') + 1)
+    tmux.until { |lines| assert_includes lines, '> 10' }
+
+    tmux.send_keys 'M-z'
+    tmux.until do |lines|
+      assert_includes lines, 'above'
+      assert_includes lines, '> 10'
+      refute_includes lines, '  8'
+    end
+    tmux.send_keys :Enter
+    assert_equal '10', fzf_output
+  end
+
+  def test_height_toggle_zoom_execute
+    # The command leaves the alternate screen like a full-screen program
+    command = %(printf "\\033[?1049h"; echo executed; printf "\\033[?1049l")
+    tmux.send_keys %(printf '\\033[H\\033[2J'; echo above; seq 100 | #{fzf("--height=5 --bind 'ctrl-x:execute(#{command})'")}), :Enter
+    tmux.until { |lines| assert_includes lines, '  3' }
+    tmux.send_keys 'M-z'
+    tmux.until { |lines| assert_includes lines, '  10' }
+    tmux.send_keys 'C-x'
+    tmux.until do |lines|
+      refute_includes lines, 'above'
+      assert_includes lines, '  10'
+    end
+    tmux.send_keys 'M-z'
+    tmux.until do |lines|
+      assert_includes lines, 'above'
+      refute_includes lines, '  10'
+    end
+    tmux.send_keys :Enter
+    assert_equal '1', fzf_output
+  end
+
+  def test_mouse_mode_after_long_execute_silent
+    mouse_mode = -> { IO.popen(%W[tmux display -p -t #{tmux.win} \#{mouse_sgr_flag}], &:read).strip }
+    tmux.send_keys %(seq 10 | #{FZF} --bind 'ctrl-x:execute-silent(sleep 1.5)'), :Enter
+    tmux.until { |lines| assert_equal 10, lines.match_count }
+    assert_equal '1', mouse_mode.call
+    # Long enough for fzf to give the terminal to the command
+    tmux.send_keys 'C-x'
+    sleep(2)
+    tmux.send_keys '1'
+    tmux.until { |lines| assert_equal 2, lines.match_count }
+    assert_equal '1', mouse_mode.call
+  end
+
   def test_height_range_fit
     tmux.send_keys 'seq 3 | fzf --height ~100% --info=inline --border rounded', :Enter
     expected = <<~OUTPUT

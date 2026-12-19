@@ -212,6 +212,18 @@ class TestPreview < TestInteractive
     tmux.until { |lines| assert_includes lines[1], ' foo barbar foobarfoo0101 ' }
   end
 
+  def test_preview_file_quoting
+    Dir.mktmpdir do |dir|
+      tmpdir = File.join(dir, "fzf's temp files")
+      Dir.mkdir(tmpdir)
+      tmux.send_keys %(echo foo bar | TMPDIR=#{tmpdir.shellescape} #{FZF} --preview 'cat {f} "{+rf1}"'), :Enter
+      tmux.until do |lines|
+        assert_includes lines[1], ' foo bar '
+        assert_includes lines[2], ' foo '
+      end
+    end
+  end
+
   def test_preview_q_no_match
     tmux.send_keys %(: | #{FZF} --preview 'echo foo {q} foo'), :Enter
     tmux.until { |lines| assert_equal 0, lines.match_count }
@@ -450,6 +462,20 @@ class TestPreview < TestInteractive
     tmux.until { |lines| assert lines.any_include?('2/3 │') }
   end
 
+  def test_preview_follow_delayed_output
+    # The second preview takes longer than the 'Loading' delay
+    preview = 'case {} in 1) seq 1000;; *) sleep 1; seq 100;; esac; sleep 1000'
+    tmux.send_keys %(seq 3 | #{FZF} --preview '#{preview}' --preview-window follow --bind ctrl-k:preview-up), :Enter
+    tmux.until { |lines| assert lines.any_include?('/1000') }
+    [[], %w[C-k C-k]].each do |scroll|
+      tmux.send_keys(*scroll) unless scroll.empty?
+      tmux.send_keys :Up
+      tmux.until { |lines| assert(lines.any? { it.match?(/│ 100\s+│/) }) }
+      tmux.send_keys :Down
+      tmux.until { |lines| assert(lines.any? { it.match?(/│ 1000\s+│/) }) }
+    end
+  end
+
   def test_close
     tmux.send_keys "seq 100 | #{FZF} --preview 'echo foo' --bind ctrl-c:close", :Enter
     tmux.until { |lines| assert_equal 100, lines.match_count }
@@ -602,6 +628,45 @@ class TestPreview < TestInteractive
     tmux.until { |lines| refute_includes lines, '/1/1/' }
     tmux.send_keys :Space
     tmux.until { |lines| assert_includes lines, '/1/1/' }
+  end
+
+  def test_change_preview_window_during_wait
+    actions = "change-preview-window(left)+reload-sync(cat #{FIFONAME})+change-query(2)+wait+last"
+    tmux.send_keys "seq 3 | #{FZF} --preview 'echo {} >> #{tempname}; echo item={}' --bind 'space:#{actions}'", :Enter
+    tmux.until { |lines| assert_includes lines[1], ' item=1 ' }
+    tmux.send_keys :Space
+    tmux.until do |lines|
+      assert_includes lines[-2], '1/3 (..)'
+      assert_includes lines[-3], '│ > 1'
+    end
+    File.write(FIFONAME, "200\n205\n")
+    tmux.until { |lines| assert_includes lines[1], ' item=205 ' }
+    assert_equal %w[1 205], File.readlines(tempname, chomp: true)
+  end
+
+  def reveal_preview_during_wait(actions, count)
+    assert system('tmux', 'resize-window', '-t', tmux.win, '-x', '80', '-y', '24')
+    tmux.send_keys "seq 3 | #{FZF} --preview 'echo {} >> #{tempname}; echo item={}' --preview-window 'right,50%,<50(hidden)' --bind 'space:#{actions}'", :Enter
+    tmux.until { |lines| assert_includes lines, '> 1' }
+    tmux.send_keys :Space
+    tmux.until { |lines| assert lines.any_include?("#{count}/3 (..)") }
+    assert system('tmux', 'resize-window', '-t', tmux.win, '-x', '130', '-y', '24')
+    tmux.until { |lines| assert_includes lines[1], '│' }
+  end
+
+  def test_preview_resize_during_wait
+    reveal_preview_during_wait("reload-sync(cat #{FIFONAME})+change-query(2)+wait+last", 1)
+    File.write(FIFONAME, "200\n205\n")
+    tmux.until { |lines| assert_includes lines[1], ' item=205 ' }
+    # Opening the preview must not run the command on the intermediate match (2).
+    assert_equal %w[205], File.readlines(tempname, chomp: true)
+  end
+
+  def test_preview_resize_during_wait_cancel
+    reveal_preview_during_wait('reload-sync(sleep 5)+wait', 3)
+    # Cancelling the wait should populate the window even though focus is unchanged.
+    tmux.send_keys 'C-c'
+    tmux.until { |lines| assert_includes lines[1], ' item=1 ' }
   end
 
   def test_alternative_preview_window_opts

@@ -1231,6 +1231,78 @@ class TestCore < TestInteractive
     assert_equal '55', fzf_output
   end
 
+  def test_wait_action_preview_after_reload_sync
+    tmux.send_keys "seq 20 | #{FZF} --bind 'space:last+reload-sync(seq 10)+wait+preview(echo item={})'", :Enter
+    tmux.until { |lines| assert_equal 20, lines.match_count }
+    tmux.send_keys :Space
+    tmux.until { |lines| assert_includes lines[1], ' item=10 ' }
+  end
+
+  def test_wait_action_reload_sync_preserves_position
+    # The query matches only 11 of the old items while reload-sync is running.
+    tmux.send_keys %(seq 20 | #{fzf(:no_sort, "--bind 'space:last+reload-sync(sleep 0.2; seq 101 120)+change-query(1)+wait+accept'")}), :Enter
+    tmux.until { |lines| assert_equal 20, lines.match_count }
+    tmux.send_keys :Space
+    assert_equal '120', fzf_output
+  end
+
+  def test_wait_action_page_up_with_tracking
+    # Tracking moves 12 from row 12 to row 2 before the first redraw.
+    tmux.send_keys %(seq 20 | #{fzf(:track, :wrap, :no_sort, "--bind 'space:pos(12)+change-query(2)+wait+page-up+accept'")}), :Enter
+    tmux.until { |lines| assert_equal 20, lines.match_count }
+    tmux.send_keys :Space
+    assert_equal '20', fzf_output
+  end
+
+  def test_wait_action_cancel_current_item
+    tmux.send_keys "seq 20 | #{FZF} --no-sort --bind 'space:last+reload-sync(sleep 5)+change-query(1)+wait+first,ctrl-c:cancel+transform-header(echo item={})'", :Enter
+    tmux.until { |lines| assert_equal 20, lines.match_count }
+    tmux.send_keys :Space
+    tmux.until { |lines| assert lines.any_include?('11/20 (..)') }
+    tmux.send_keys 'C-c'
+    tmux.until { |lines| assert lines.any_include?('item=19') }
+  end
+
+  def test_wait_action_cancel_while_tracking
+    tmux.send_keys "seq 2 | #{FZF} --track --id-nth .. --bind 'space:reload(echo 101; sleep 1; echo 102)+wait+first'", :Enter
+    tmux.until { |lines| assert_equal 2, lines.match_count }
+    tmux.send_keys :Up
+    tmux.until { |lines| assert_includes lines, '> 2' }
+    tmux.send_keys :Space
+    tmux.until { |lines| assert lines.any_include?('1/1 +T* (..)') }
+    tmux.send_keys 'C-c'
+    # Cancelling wait must leave tracking blocked until the reload completes.
+    tmux.until { |lines| assert_includes lines, '> 102' }
+  end
+
+  def test_wait_action_resize_during_reload_sync
+    reload = "until [ -f #{tempname} ]; do sleep 0.05; done; seq 101 120"
+    tmux.send_keys "seq 20 | #{FZF} --no-sort --bind 'space:last+reload-sync(#{reload})+change-query(1)+wait'", :Enter
+    tmux.until { |lines| assert_includes lines, '> 1' }
+    tmux.send_keys :Space
+    tmux.until { |lines| assert lines.any_include?('11/20 (..)') }
+    assert system('tmux', 'resize-window', '-t', tmux.win, '-x', '80', '-y', '30')
+    tmux.until do |lines|
+      assert_equal 30, lines.length
+      assert_equal '> 1', lines[-3]
+      assert_includes lines, '  20'
+    end
+    FileUtils.touch(tempname)
+    tmux.until { |lines| assert_includes lines, '> 120' }
+  end
+
+  def test_wait_action_hide_header
+    tmux.send_keys "seq 3 | #{FZF} --header HEADER --bind 'space:last+hide-header+reload-sync(cat #{FIFONAME})+wait'", :Enter
+    tmux.until { |lines| assert_equal '> 1', lines[-4] }
+    tmux.send_keys :Space
+    tmux.until do |lines|
+      assert_includes lines[-2], '3/3 (..)'
+      assert_equal '> 1', lines[-3]
+    end
+    File.write(FIFONAME, "101\n102\n103\n")
+    tmux.until { |lines| assert_includes lines, '> 103' }
+  end
+
   def test_wait_action_trigger_join
     # A wait armed inside a triggered chord defers the remaining actions of
     # the outer binding as well
@@ -1288,6 +1360,21 @@ class TestCore < TestInteractive
     tmux.until { |lines| refute lines.any_include?('(..)') }
     tmux.send_keys 'C-t'
     assert_equal %w[ctrl-t 1], fzf_output_lines
+  end
+
+  def test_track_blocked_expect
+    tmux.send_keys %(seq 3 | #{fzf(:track, '--id-nth .. --expect enter', "--bind 'space:reload(echo 101; sleep 5),result:ignore'")}), :Enter
+    tmux.until { |lines| assert_includes lines, '> 1' }
+    tmux.send_keys :Space
+    tmux.until do |lines|
+      assert_includes lines[-2], '1/1 +T*'
+      assert_includes lines, '> 1'
+    end
+    # Ignore Enter until Ctrl-C releases the list and 101 is visible.
+    tmux.send_keys :Enter, 'C-c'
+    tmux.until(timeout: 3) { |lines| assert_includes lines, '> 101' }
+    tmux.send_keys :Enter
+    assert_equal %w[enter 101], fzf_output_lines
   end
 
   def test_track_blocked_bg_transform
@@ -1571,8 +1658,8 @@ class TestCore < TestInteractive
   end
 
   def test_focus_event_after_async_reload_id_nth
-    # No focus event for the items shown before the tracked item arrives.
-    # 'result' binding makes fzf redraw the list while blocked.
+    # No focus event before the tracked item arrives, even when a 'result'
+    # binding requests a redraw while blocked.
     tmux.send_keys %(printf '1 a\\n2 b\\n' | #{FZF} --track --id-nth 1 --bind 'result:change-footer(R)' --bind 'focus:execute-silent(echo {} >> #{tempname})' --bind 'ctrl-r:reload(printf "0 x\\n"; sleep 1; printf "1 aa\\n2 bb\\n")'), :Enter
     tmux.until { |lines| assert_includes lines, '> 1 a' }
     assert_focus_log(['1 a'])
@@ -1783,6 +1870,36 @@ class TestCore < TestInteractive
   def test_info_inline_right
     tmux.send_keys "#{FZF} --info=inline-right --bind 'start:reload:seq 100; sleep 10'", :Enter
     tmux.until { assert_match(%r{[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏] 100/100}, it[-1]) }
+  end
+
+  def test_spinner_custom
+    tmux.send_keys "#{FZF} --spinner 🌑a --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{^(🌑|a ) 100/100}, it[-2]) }
+  end
+
+  def test_spinner_custom_right
+    tmux.send_keys "#{FZF} --info=right --separator x --spinner 🌑a --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{xxx (🌑|a ) 100/100$}, it[-2]) }
+  end
+
+  def test_no_spinner
+    tmux.send_keys "#{FZF} --separator x --no-spinner --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{^100/100 xxx}, it[-2]) }
+  end
+
+  def test_no_spinner_right
+    tmux.send_keys "#{FZF} --info=right --separator x --spinner '' --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{xxx 100/100$}, it[-2]) }
+  end
+
+  def test_no_spinner_inline
+    tmux.send_keys "#{FZF} --info=inline --separator x --no-spinner --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{^> +< 100/100 xxx}, it[-1]) }
+  end
+
+  def test_no_spinner_inline_right
+    tmux.send_keys "#{FZF} --info=inline-right --no-spinner --bind 'start:reload:seq 100; sleep 10'", :Enter
+    tmux.until { assert_match(%r{^> +100/100$}, it[-1]) }
   end
 
   def test_info_inline_right_clearance
@@ -2156,28 +2273,34 @@ class TestCore < TestInteractive
   end
 
   def test_track_nth_toggle_track_unblocks
-    # toggle-track during track-blocked state should unblock and disable tracking
-    tmux.send_keys "seq 100 | #{FZF} --track --id-nth .. --bind 'ctrl-r:reload:sleep 5; seq 100' --bind 'ctrl-t:toggle-track'", :Enter
-    tmux.until do |lines|
-      assert_equal 100, lines.match_count
-      assert_includes lines[-2], '+T'
-    end
+    %w[toggle-track toggle-track-current untrack-current].each do |action|
+      global = action == 'toggle-track'
+      indicator = global ? '+T' : '+t'
+      reload = "#{global ? '' : 'track-current+'}reload(echo 101; sleep 5; echo 102)"
+      bind = "ctrl-r:#{reload},ctrl-t:#{action}+transform-prompt(echo item={})"
+      tmux.send_keys %(seq 3 | #{fzf(global && :track, "--id-nth .. --bind '#{bind}'")}), :Enter
+      tmux.until { |lines| assert_equal 3, lines.match_count }
+      tmux.send_keys :Up
+      tmux.until { |lines| assert_includes lines, '> 2' }
+      tmux.send_keys 'C-r'
+      tmux.until { |lines| assert_includes lines[-2], "1/1 #{indicator}*" }
 
-    # Trigger slow reload
-    tmux.send_keys 'C-r'
-    tmux.until { |lines| assert_includes lines[-2], '+T*' }
-
-    # toggle-track should unblock and disable tracking before reload completes
-    tmux.send_keys 'C-t'
-    tmux.until(timeout: 3) do |lines|
-      refute_includes lines[-2], '+T'
+      # The next action, the list and Enter must all use the partial result.
+      tmux.send_keys 'C-t'
+      tmux.until(timeout: 3) do |lines|
+        refute_includes lines[-2], indicator
+        assert_equal 'item=101', lines[-1]
+        assert_includes lines, '> 101'
+      end
+      tmux.send_keys :Enter
+      assert_equal '101', fzf_output
     end
   end
 
   def test_track_nth_reload_async_no_match
     # With async reload, when tracked item is not found, cursor stays at
     # current position after stream completes
-    tmux.send_keys "printf 'alpha\\nbeta\\ngamma\\n' | #{FZF} --track --id-nth .. --bind 'ctrl-r:reload:sleep 1; printf \"delta\\nepsilon\\nzeta\\n\"'", :Enter
+    tmux.send_keys "printf 'alpha\\nbeta\\ngamma\\n' | #{FZF} --track --id-nth .. --bind 'ctrl-r:reload:echo delta; sleep 1; printf \"epsilon\\nzeta\\n\"'", :Enter
     tmux.until { |lines| assert_equal 3, lines.match_count }
     tmux.send_keys :Up
     tmux.until { |lines| assert_includes lines, '> beta' }
@@ -2244,10 +2367,10 @@ class TestCore < TestInteractive
       refute(lines.any? { it.include?('only match') })
       refute(lines.any? { it.include?('no match') })
     end
-    tmux.send_keys '0'
+    tmux.send_keys :Up, '0'
     tmux.until do |lines|
       assert_equal 1, lines.match_count
-      assert(lines.any? { it.include?('only match') })
+      assert_includes lines[1], ' 10 is the only match '
     end
     tmux.send_keys '0'
     tmux.until do |lines|

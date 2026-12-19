@@ -44,7 +44,7 @@ cases for example.
 	\\?(?:                                      # escaped type
 	    {\+?s?f?r?RANGE(?:,RANGE)*}             # token type
 	    {q[:s?RANGE]}                           # query type
-	    |{\+?n?f?}                              # item type (notice no mandatory element inside brackets)
+	    |{[+*]?n?f?r?}                          # item type (r requires f when used with n)
 	)
 	RANGE = (?:
 	    (?:-?[0-9]+)?\.\.(?:-?[0-9]+)?          # ellipsis syntax for token range (x..y)
@@ -59,6 +59,7 @@ var (
 	passThroughBeginRegex   *regexp.Regexp
 	passThroughEndTmuxRegex *regexp.Regexp
 	sixelBeginRegex         *regexp.Regexp
+	sixelWidthRegex         *regexp.Regexp
 	cursorBackRegex         *regexp.Regexp
 	ttyin                   *os.File
 )
@@ -79,7 +80,8 @@ const blockDuration = 1 * time.Second
 const maxCurrentItemEnvSize = 64 * 1024
 
 func init() {
-	placeholder = regexp.MustCompile(`\\?(?:{[+*sfr]*[0-9,-.]*}|{q(?::s?[0-9,-.]+)?}|{fzf:(?:query|action|prompt)}|{[+*]?f?nf?})`)
+	// Accept n, f and r in any order without matching shell variables like ${nr}.
+	placeholder = regexp.MustCompile(`\\?(?:{[+*sfr]*[0-9,-.]*}|{q(?::s?[0-9,-.]+)?}|{fzf:(?:query|action|prompt)}|{[+*]?(?:f?nf?|rnf|rfn|nrf|nfr|frn|fnr)})`)
 	whiteSuffix = regexp.MustCompile(`\s*$`)
 	offsetComponentRegex = regexp.MustCompile(`([+-][0-9]+)|(-?/[1-9][0-9]*)`)
 	offsetTrimCharsRegex = regexp.MustCompile(`[^0-9/+-]`)
@@ -99,6 +101,8 @@ func init() {
 	passThroughBeginRegex = regexp.MustCompile(`\x1bPtmux;\x1b\x1b|\x1b(_G|P[0-9;]*q)|\x1b]1337;`)
 	passThroughEndTmuxRegex = regexp.MustCompile(`[^\x1b]\x1b\\`)
 	sixelBeginRegex = regexp.MustCompile(`^\x1bP[0-9;]*q`)
+	// Raster attributes: "Pan;Pad;Ph;Pv
+	sixelWidthRegex = regexp.MustCompile(`^\x1bP[0-9;]*q"[0-9]+;[0-9]+;([0-9]+)`)
 
 	// CUB right before an IND, used to return to the column a row started on
 	cursorBackRegex = regexp.MustCompile(`\x1b\[([0-9]*)D$`)
@@ -161,8 +165,21 @@ type waitState struct {
 	searching bool // a search is in progress or the input is still loading
 }
 
+// Keep the last displayed list available for full redraws while a new
+// result is hidden by 'wait' or tracking.
+type listState struct {
+	merger       *Merger
+	resultMerger *Merger
+	matchMap     map[int32]Result
+	selected     map[int32]selectedItem
+	raw          bool
+	cy           int
+	offset       int
+}
+
 type previewer struct {
 	version    int64
+	pending    bool // No output of the current version displayed yet
 	lines      []string
 	offset     int
 	scrollable bool
@@ -268,6 +285,9 @@ type runningCmd struct {
 
 // Terminal represents terminal input/output
 type Terminal struct {
+	listState
+	lastList             listState
+	lastListHeight       int
 	initDelay            time.Duration
 	infoCommand          string
 	infoStyle            infoStyle
@@ -283,6 +303,7 @@ type Terminal struct {
 	separatorLen         int
 	separatorAuto        bool
 	spinner              []string
+	spinnerWidth         int
 	promptString         string
 	prompt               func()
 	promptLen            int
@@ -314,6 +335,7 @@ type Terminal struct {
 	queryLen             [2]int
 	layout               layoutType
 	fullscreen           bool
+	zoomed               bool
 	keepRight            bool
 	hscroll              bool
 	hscrollOff           int
@@ -326,8 +348,6 @@ type Terminal struct {
 	subWordRubout        string
 	subWordNext          string
 	cx                   int
-	cy                   int
-	offset               int
 	xoffset              int
 	yanked               []rune
 	input                []rune
@@ -421,17 +441,14 @@ type Terminal struct {
 	pendingReqList       bool
 	filterSelection      bool
 	reading              bool
+	readingSync          bool // reading the output of reload-sync
 	running              *util.AtomicBool
 	failed               *string
 	jumping              jumpMode
 	jumpLabels           string
 	printer              func(string)
 	printsep             string
-	merger               *Merger
 	passMerger           *Merger
-	resultMerger         *Merger
-	matchMap             map[int32]Result
-	selected             map[int32]selectedItem
 	version              int64
 	revision             revision
 	bgVersion            int64
@@ -480,8 +497,8 @@ type Terminal struct {
 	clickFooterColumn    int
 	proxyScript          string
 	setNativeLabel       func(string)
+	paneZoomer           paneZoomer
 	numLinesCache        map[int32]numLinesCacheValue
-	raw                  bool
 	lastActivity         time.Time
 }
 
@@ -638,6 +655,7 @@ const (
 	actToggleHeader
 	actToggleWrap
 	actToggleWrapWord
+	actToggleZoom
 	actToggleMultiLine
 	actToggleHscroll
 	actToggleRaw
@@ -910,6 +928,7 @@ func defaultKeymap() map[tui.Event][]*action {
 	}
 	add(tui.CtrlSlash, actToggleWrapWord)
 	addEvent(tui.AltKey('/'), actToggleWrapWord)
+	addEvent(tui.AltKey('z'), actToggleZoom)
 
 	addEvent(tui.AltKey('b'), actBackwardWord)
 	add(tui.ShiftLeft, actBackwardWord)
@@ -974,6 +993,23 @@ func makeSpinner(unicode bool) []string {
 		return []string{`⠋`, `⠙`, `⠹`, `⠸`, `⠼`, `⠴`, `⠦`, `⠧`, `⠇`, `⠏`}
 	}
 	return []string{`-`, `\`, `|`, `/`, `-`, `\`, `|`, `/`}
+}
+
+// Each grapheme cluster is a frame. Narrower frames are padded to the width of
+// the widest one.
+func parseSpinner(str string) ([]string, int) {
+	frames := []string{}
+	width := 0
+	gr := uniseg.NewGraphemes(str)
+	for gr.Next() {
+		frame := string(gr.Runes())
+		frames = append(frames, frame)
+		width = max(width, uniseg.StringWidth(frame))
+	}
+	for idx, frame := range frames {
+		frames[idx] = frame + strings.Repeat(" ", width-uniseg.StringWidth(frame))
+	}
+	return frames, width
 }
 
 func evaluateHeight(opts *Options, termHeight int) int {
@@ -1061,13 +1097,19 @@ func NewTerminal(opts *Options, eventBox *util.EventBox, executor *util.Executor
 
 	em := EmptyMerger(revision{})
 	t := Terminal{
+		listState: listState{
+			merger:       em,
+			resultMerger: em,
+			matchMap:     make(map[int32]Result),
+			selected:     make(map[int32]selectedItem),
+			raw:          opts.Raw,
+		},
 		initDelay:          delay,
 		infoCommand:        opts.InfoCommand,
 		infoStyle:          opts.InfoStyle,
 		infoPrefix:         opts.InfoPrefix,
 		ghost:              opts.Ghost,
 		separator:          nil,
-		spinner:            makeSpinner(opts.Unicode),
 		promptString:       opts.Prompt,
 		queryLen:           [2]int{0, 0},
 		layout:             opts.Layout,
@@ -1086,8 +1128,6 @@ func NewTerminal(opts *Options, eventBox *util.EventBox, executor *util.Executor
 		subWordRubout:      subWordRubout,
 		subWordNext:        subWordNext,
 		cx:                 len(input),
-		cy:                 0,
-		offset:             0,
 		xoffset:            0,
 		yanked:             []rune{},
 		input:              input,
@@ -1154,7 +1194,6 @@ func NewTerminal(opts *Options, eventBox *util.EventBox, executor *util.Executor
 		withNthExpr:        opts.WithNthExpr,
 		withNthEnabled:     opts.WithNth != nil,
 		tabstop:            opts.Tabstop,
-		raw:                opts.Raw,
 		hasStartActions:    false,
 		hasResultActions:   false,
 		hasFocusActions:    false,
@@ -1169,17 +1208,14 @@ func NewTerminal(opts *Options, eventBox *util.EventBox, executor *util.Executor
 		printsep:           opts.PrintSep,
 		proxyScript:        opts.ProxyScript,
 		setNativeLabel:     nativeLabelSetter(),
-		merger:             em,
+		paneZoomer:         newPaneZoomer(),
 		passMerger:         em,
-		resultMerger:       em,
-		matchMap:           make(map[int32]Result),
-		selected:           make(map[int32]selectedItem),
 		runningCmds:        util.NewConcurrentSet[*runningCmd](),
 		reqBox:             util.NewEventBox(),
 		initialPreviewOpts: opts.Preview,
 		previewOpts:        opts.Preview,
 		activePreviewOpts:  &opts.Preview,
-		previewer:          previewer{0, []string{}, 0, false, true, disabledState, "", []bool{}, [2]int{0, 0}},
+		previewer:          previewer{0, false, []string{}, 0, false, true, disabledState, "", []bool{}, [2]int{0, 0}},
 		previewed:          previewed{0, 0, 0, false, false, false, false},
 		previewBox:         previewBox,
 		eventBox:           eventBox,
@@ -1214,6 +1250,11 @@ func NewTerminal(opts *Options, eventBox *util.EventBox, executor *util.Executor
 	}
 	if opts.AcceptNth != nil {
 		t.acceptNth = opts.AcceptNth(t.delimiter)
+	}
+	if opts.Spinner == nil {
+		t.spinner, t.spinnerWidth = makeSpinner(opts.Unicode), 1
+	} else {
+		t.spinner, t.spinnerWidth = parseSpinner(*opts.Spinner)
 	}
 
 	baseTheme := opts.BaseTheme
@@ -2065,6 +2106,11 @@ func (t *Terminal) UpdateList(result MatchResult) {
 		if t.wait.blocked {
 			t.unblockWait()
 			wakeUp = len(t.wait.pending) > 0
+			if wakeUp {
+				// Render after the pending actions run, so that motions after
+				// 'wait' don't show the intermediate position
+				t.pendingReqList = true
+			}
 		}
 	}
 	prevIndex := minItem.Index()
@@ -2188,6 +2234,12 @@ func (t *Terminal) UpdateList(result MatchResult) {
 			t.cy = count - min(count, t.maxItems()) + pos
 		}
 	}
+	// Actions after 'wait' and event handlers can read the current item
+	// before printList constrains the cursor. Preserve the position while
+	// tracking or 'wait' hides intermediate results.
+	if !t.listHeld() {
+		t.vset(t.cy)
+	}
 	// Restore selections by id-nth key after reload completes
 	if !t.reading && t.pendingSelections != nil {
 		for i := 0; i < t.merger.Length() && len(t.pendingSelections) > 0; i++ {
@@ -2233,7 +2285,7 @@ func (t *Terminal) UpdateList(result MatchResult) {
 			}
 		}
 	}
-	updateList := !t.trackBlocked && !t.pendingReqList
+	updateList := !t.listHeld() && !t.pendingReqList
 	updatePrompt := (trackWasBlocked && !t.trackBlocked) || (waitWasBlocked && !t.wait.blocked)
 	t.mutex.Unlock()
 
@@ -2322,7 +2374,7 @@ func (t *Terminal) displayWidthWithPrefix(str string, prefixWidth int) int {
 // displayWidthWithoutEscapes is displayWidthWithPrefix for a string that may
 // still carry pass-throughs and ANSI codes, neither of which take any column.
 func (t *Terminal) displayWidthWithoutEscapes(str string, prefixWidth int) int {
-	_, text := extractPassThroughs(str)
+	_, text, _ := extractPassThroughs(str)
 	stripped, _, _ := extractColor(text, nil, nil)
 	return t.displayWidthWithPrefix(stripped, prefixWidth)
 }
@@ -2612,6 +2664,7 @@ func (t *Terminal) resizeWindows(forcePreview bool, redrawBorder bool) {
 	height := screenHeight - marginInt[0] - marginInt[2]
 
 	t.prevLines = make([]itemLine, max(1, screenHeight))
+	t.lastListHeight = -1
 	if t.border != nil && redrawBorder {
 		t.border = nil
 	}
@@ -3535,8 +3588,13 @@ func (t *Terminal) printInfoImpl() {
 			idx := (time.Now().UnixNano() % (duration * int64(len(t.spinner)))) / duration
 			t.window.CPrint(tui.ColSpinner, t.spinner[idx])
 		} else {
-			t.window.Print(" ") // Clear spinner
+			t.window.Print(strings.Repeat(" ", t.spinnerWidth)) // Clear spinner
 		}
+	}
+	// Space for the spinner and a margin column
+	spinnerLen := 0
+	if t.spinnerWidth > 0 {
+		spinnerLen = t.spinnerWidth + 1
 	}
 	printInfoPrefix := func() {
 		str := t.infoPrefix
@@ -3631,9 +3689,11 @@ func (t *Terminal) printInfoImpl() {
 		if !move(line+1, 0, separatorLen == 0) {
 			return
 		}
-		printSpinner()
-		t.window.Print(" ") // Margin
-		pos = 2
+		if spinnerLen > 0 {
+			printSpinner()
+			t.window.Print(" ") // Margin
+		}
+		pos = spinnerLen
 	case infoRight:
 		if !move(line+1, 0, false) {
 			return
@@ -3646,10 +3706,10 @@ func (t *Terminal) printInfoImpl() {
 	}
 
 	if t.infoStyle == infoRight {
+		spinning := t.reading && spinnerLen > 0
 		maxWidth := t.window.Width() - 1
-		if t.reading {
-			// Need space for spinner and a margin column
-			maxWidth -= 2
+		if spinning {
+			maxWidth -= spinnerLen
 		}
 		var fillLength int
 		if outputPrinter == nil {
@@ -3658,9 +3718,9 @@ func (t *Terminal) printInfoImpl() {
 		} else {
 			fillLength = t.window.Width() - outputLen - 2
 		}
-		if t.reading {
-			if fillLength >= 2 {
-				printSeparator(fillLength-2, true)
+		if spinning {
+			if fillLength >= spinnerLen {
+				printSeparator(fillLength-spinnerLen, true)
 			}
 			printSpinner()
 			t.window.Print(" ")
@@ -3681,16 +3741,16 @@ func (t *Terminal) printInfoImpl() {
 	if t.infoStyle == infoInlineRight {
 		if len(t.infoPrefix) == 0 {
 			move(line, pos, false)
-			newPos := max(pos, t.window.Width()-outputLen-3)
+			newPos := max(pos, t.window.Width()-outputLen-spinnerLen-1)
 			t.window.Print(strings.Repeat(" ", newPos-pos))
 			pos = newPos
-			if pos < t.window.Width() {
+			if spinnerLen > 0 && pos+t.spinnerWidth <= t.window.Width() {
 				printSpinner()
-				pos++
-			}
-			if pos < t.window.Width()-1 {
-				t.window.Print(" ")
-				pos++
+				pos += t.spinnerWidth
+				if pos < t.window.Width()-1 {
+					t.window.Print(" ")
+					pos++
+				}
 			}
 		} else {
 			move(line, pos, false)
@@ -3708,10 +3768,10 @@ func (t *Terminal) printInfoImpl() {
 	} else {
 		outputPrinter(t.window, maxWidth)
 	}
-	if t.infoStyle == infoInline && outputLen < maxWidth-1 && t.reading {
+	if t.infoStyle == infoInline && t.reading && spinnerLen > 0 && outputLen+t.spinnerWidth < maxWidth {
 		t.window.Print(" ")
 		printSpinner()
-		outputLen += 2
+		outputLen += spinnerLen
 	}
 
 	if t.infoStyle == infoInlineRight {
@@ -3982,10 +4042,25 @@ func (t *Terminal) renderGapLine(line int, barRange [2]int, drawLine bool) {
 }
 
 func (t *Terminal) printList() {
+	if t.listHeld() {
+		if t.lastList.merger == nil {
+			return
+		}
+		// A resize or layout change still needs to repaint the list. Constrain
+		// the displayed position without moving the cursor for pending actions.
+		current := t.listState
+		t.listState = t.lastList
+		defer func() {
+			t.listState = current
+			t.clearNumLinesCache()
+		}()
+	}
 	t.constrain()
+	t.lastList = t.listState
 	barLength, barStart := t.getScrollbar()
 
-	maxy := t.maxItems() - 1
+	t.lastListHeight = t.maxItems()
+	maxy := t.lastListHeight - 1
 	count := t.merger.Length() - t.offset
 
 	// Start line
@@ -4857,6 +4932,42 @@ func wrapPassThrough(passThrough string, tmux bool) string {
 	return "\x1bPtmux;" + strings.ReplaceAll(passThrough, "\x1b", "\x1b\x1b") + "\x1b\\" + suffix
 }
 
+// Whether the sequence is an image sequence with nothing else in it. It is
+// written to the terminal as is, and image data is printable ASCII, so any
+// other byte in the body could only be meant to draw outside the preview
+// window or to make the terminal reply
+func isSafePassThrough(passThrough string) bool {
+	seq := strings.TrimSuffix(passThrough, "\r")
+	if inner, ok := strings.CutPrefix(seq, "\x1bPtmux;"); ok {
+		inner = strings.TrimSuffix(inner, "\x1b\\")
+		// Every ESC is doubled
+		if strings.Contains(strings.ReplaceAll(inner, "\x1b\x1b", ""), "\x1b") {
+			return false
+		}
+		seq = strings.ReplaceAll(inner, "\x1b\x1b", "\x1b")
+	}
+	var body string
+	var ok bool
+	if after, found := strings.CutPrefix(seq, "\x1b_G"); found {
+		body, ok = strings.CutSuffix(after, "\x1b\\")
+	} else if sixelBeginRegex.MatchString(seq) {
+		body, ok = strings.CutSuffix(seq[2:], "\x1b\\")
+	} else if after, found := strings.CutPrefix(seq, "\x1b]1337;"); found {
+		if body, ok = strings.CutSuffix(after, "\a"); !ok {
+			body, ok = strings.CutSuffix(after, "\x1b\\")
+		}
+	}
+	if !ok {
+		return false
+	}
+	for i := 0; i < len(body); i++ {
+		if body[i] < 0x20 || body[i] > 0x7e {
+			return false
+		}
+	}
+	return true
+}
+
 // Whether the sequence draws an image. Kitty commands that only transmit or
 // delete do not
 func isImagePassThrough(passThrough string) bool {
@@ -4884,6 +4995,15 @@ func isImagePassThrough(passThrough string) bool {
 	return sixelBeginRegex.MatchString(passThrough)
 }
 
+// Whether the line has any pass-through or non-blank text
+func hasVisibleContent(line string) bool {
+	if findPassThrough(line) != nil {
+		return true
+	}
+	stripped, _, _ := extractColor(line, nil, nil)
+	return len(strings.TrimSpace(stripped)) > 0
+}
+
 // Whether any line carries an image
 func containsImage(lines []string) bool {
 	for _, line := range lines {
@@ -4901,9 +5021,54 @@ func containsImage(lines []string) bool {
 	return false
 }
 
-func extractPassThroughs(line string) ([]string, string) {
+// Width of an image in columns, 1 if unknown
+func (t *Terminal) imageColumns(passThrough string) int {
+	if inner, wrapped := strings.CutPrefix(passThrough, "\x1bPtmux;\x1b"); wrapped {
+		passThrough = inner
+	}
+	var cols string
+	if after, ok := strings.CutPrefix(passThrough, "\x1b_G"); ok {
+		// Kitty: c=N in the control data
+		if index := strings.IndexAny(after, ";\x1b"); index >= 0 {
+			after = after[:index]
+		}
+		for _, key := range strings.Split(after, ",") {
+			if value, ok := strings.CutPrefix(key, "c="); ok {
+				cols = value
+			}
+		}
+	} else if after, ok := strings.CutPrefix(passThrough, "\x1b]1337;"); ok {
+		// iTerm2: width=N without a unit
+		if index := strings.IndexAny(after, ":\a\x1b"); index >= 0 {
+			after = after[:index]
+		}
+		if args, ok := strings.CutPrefix(after, "File="); ok {
+			after = args
+		} else {
+			after = strings.TrimPrefix(after, "MultipartFile=")
+		}
+		for _, arg := range strings.Split(after, ";") {
+			if value, ok := strings.CutPrefix(arg, "width="); ok {
+				cols = value
+			}
+		}
+	} else if t.termSize.PxWidth > 0 {
+		if match := sixelWidthRegex.FindStringSubmatch(passThrough); match != nil {
+			px, _ := strconv.Atoi(match[1])
+			return max(1, (px*t.termSize.Columns+t.termSize.PxWidth-1)/t.termSize.PxWidth)
+		}
+	}
+	if n, err := strconv.Atoi(cols); err == nil && n > 0 {
+		return n
+	}
+	return 1
+}
+
+// Also returns the offset of the first pass-through in the transformed line
+func extractPassThroughs(line string) ([]string, string, int) {
 	passThroughs := []string{}
 	transformed := ""
+	first := -1
 	index := 0
 	for {
 		rest := line[index:]
@@ -4914,10 +5079,13 @@ func extractPassThroughs(line string) ([]string, string) {
 		}
 		passThroughs = append(passThroughs, rest[loc[0]:loc[1]])
 		transformed += line[index : index+loc[0]]
+		if first < 0 {
+			first = len(transformed)
+		}
 		index += loc[1]
 	}
 
-	return passThroughs, transformed
+	return passThroughs, transformed, first
 }
 
 // splitOnIND breaks a preview line on IND (ESC D), which moves the cursor
@@ -5102,6 +5270,7 @@ func (t *Terminal) renderPreviewText(height int, lines []string, lineNo int, unc
 	spinnerRedraw := t.pwindow.Y() == 0
 	wiped := false
 	image := false
+	imageOnly := false
 	wireframe := false
 	var index int
 	var line string
@@ -5112,7 +5281,22 @@ Loop:
 			ansi.lbg = -1
 		}
 
-		passThroughs, line := extractPassThroughs(line)
+		passThroughs, line, first := extractPassThroughs(line)
+
+		// Spaces before an image shift it to the right (e.g. chafa --align hcenter)
+		indent := 0
+		if first > 0 && isImagePassThrough(passThroughs[0]) && isSafePassThrough(passThroughs[0]) {
+			prefix, _, _ := extractColor(line[:first], nil, nil)
+			if len(prefix) > 0 && strings.Trim(prefix, " ") == "" {
+				// Spaces as wide as the window are for a wider view (e.g. chafa without --view-size)
+				if len(prefix) < maxWidth {
+					indent = max(0, min(len(prefix), maxWidth-t.imageColumns(passThroughs[0])))
+				}
+				line = line[first:]
+			}
+		}
+
+		passThroughs = slices.DeleteFunc(passThroughs, func(s string) bool { return !isSafePassThrough(s) })
 		line = strings.TrimLeft(strings.TrimRight(line, "\r\n"), "\r")
 
 		if lineNo >= height || t.pwindow.Y() == height-1 && t.pwindow.X() > 0 {
@@ -5175,8 +5359,9 @@ Loop:
 				image = image || isImage
 				if idx == 0 {
 					t.pwindow.MoveAndClear(y, x)
-				} else {
-					t.pwindow.Move(y, x)
+				}
+				if idx > 0 || indent > 0 {
+					t.pwindow.Move(y, x+indent)
 				}
 				t.tui.PassThrough(wrapPassThrough(passThrough, inTmux))
 
@@ -5184,9 +5369,16 @@ Loop:
 					if y+requiredLines == height {
 						t.pwindow.Move(height-1, maxWidth-1)
 						t.previewed.filled = true
+						// Nothing left to show (e.g. chafa's ESC[?25h on the next line)
+						imageOnly = idx == len(passThroughs)-1 && !hasVisibleContent(line) &&
+							!slices.ContainsFunc(lines[index+1:], hasVisibleContent)
 						break Loop
 					}
 					t.pwindow.MoveAndClear(y+requiredLines, 0)
+					// Text after the image starts below it
+					if indent > 0 && len(line) > 0 {
+						t.pwindow.Move(y+requiredLines, x+indent)
+					}
 				}
 			}
 
@@ -5298,7 +5490,7 @@ Loop:
 		}
 		lineNo++
 	}
-	t.previewer.scrollable = t.previewer.scrollable || t.previewed.filled || index < len(lines)-1
+	t.previewer.scrollable = t.previewer.scrollable || !imageOnly && (t.previewed.filled || index < len(lines)-1)
 	t.previewed.image = image
 	t.previewed.wireframe = wireframe
 }
@@ -5742,7 +5934,10 @@ func replacePlaceholder(params replacePlaceholderParams) (string, []string) {
 		if flags.file {
 			file := WriteTemporaryFile(replacements, params.printsep)
 			tempFiles = append(tempFiles, file)
-			return file
+			if flags.raw {
+				return file
+			}
+			return params.executor.QuoteEntry(file)
 		}
 		return strings.Join(replacements, " ")
 	})
@@ -5750,7 +5945,21 @@ func replacePlaceholder(params replacePlaceholderParams) (string, []string) {
 	return replaced, tempFiles
 }
 
+func (t *Terminal) closeTui() {
+	if t.zoomed && !t.cleanExit {
+		// Leave the final screen in the original area
+		t.zoomed = false
+		t.fullRedraw()
+		t.flush()
+	}
+	if t.paneZoomer != nil {
+		t.paneZoomer.restore()
+	}
+	t.tui.Close()
+}
+
 func (t *Terminal) fullRedraw() {
+	t.tui.Zoom(t.zoomed)
 	t.tui.Clear()
 	t.tui.Refresh()
 	t.printAll()
@@ -6201,6 +6410,12 @@ func (t *Terminal) cancelWait() {
 	t.wait.pending = nil
 }
 
+// While waiting, keep showing streamed input (initial load or 'reload')
+// unless we're still looking for the tracked item.
+func (t *Terminal) listHeld() bool {
+	return t.trackBlocked || t.wait.blocked && (!t.reading || t.readingSync)
+}
+
 // Debounce visual feedback so quick searches don't cause flashing
 func (t *Terminal) waitFeedback() bool {
 	return t.wait.blocked && time.Since(t.wait.blockedAt) > progressMinDuration
@@ -6449,6 +6664,22 @@ func (t *Terminal) Loop() error {
 					}
 				}
 			}()
+
+			// The suspend action queues reqReinit right after SIGTSTP, so it
+			// can be handled before the process actually stops. The shell
+			// then takes the terminal back, and nothing sets it up again.
+			contChan := make(chan os.Signal, 1)
+			notifyOnCont(ctx, contChan)
+			go func() {
+				for {
+					select {
+					case <-ctx.Done():
+						return
+					case <-contChan:
+						t.reqBox.Set(reqReinit, nil)
+					}
+				}
+			}()
 		}
 
 		t.mutex.Lock()
@@ -6692,7 +6923,7 @@ func (t *Terminal) Loop() error {
 			if t.listener != nil {
 				t.listener.Close()
 			}
-			t.tui.Close()
+			t.closeTui()
 			code = getCode()
 			if code <= ExitNoMatch && t.history != nil {
 				t.history.append(string(t.input))
@@ -6749,6 +6980,14 @@ func (t *Terminal) Loop() error {
 					case reqInfo:
 						info = true
 					case reqList:
+						if t.listHeld() {
+							// Repaint the saved list if the window was recreated or
+							// the input or header changed the space available to it.
+							if t.lastListHeight != t.maxItems() {
+								t.printList()
+							}
+							break
+						}
 						t.printList()
 						currentIndex := t.currentIndex()
 						if t.track.Current() && t.track.index != currentIndex {
@@ -6756,7 +6995,7 @@ func (t *Terminal) Loop() error {
 							info = true
 						}
 						focusChanged := focusedIndex != currentIndex
-						if (t.hasFocusActions || t.infoCommand != "") && !t.trackBlocked && t.updateFocus() {
+						if (t.hasFocusActions || t.infoCommand != "") && t.updateFocus() {
 							t.eventChan <- tui.Focus.AsEvent()
 							if t.infoCommand != "" {
 								info = true
@@ -6824,7 +7063,12 @@ func (t *Terminal) Loop() error {
 							t.fullRedraw()
 						}
 						if wasHidden && t.hasPreviewWindow() {
-							refreshPreview(t.previewOpts.command)
+							if t.listHeld() {
+								// Refresh on the next reqList even if focus hasn't changed.
+								version = -1
+							} else {
+								refreshPreview(t.previewOpts.command)
+							}
 						}
 						if req == reqResize && t.hasResizeActions {
 							t.eventChan <- tui.Resize.AsEvent()
@@ -6839,8 +7083,9 @@ func (t *Terminal) Loop() error {
 						return
 					case reqPreviewDisplay:
 						result := value.(previewResult)
-						if t.previewer.version != result.version {
+						if t.previewer.version != result.version || t.previewer.pending {
 							t.previewer.version = result.version
+							t.previewer.pending = false
 							t.previewer.following.Force(t.activePreviewOpts.follow)
 							if t.previewer.following.Enabled() {
 								t.previewer.offset = 0
@@ -6857,7 +7102,10 @@ func (t *Terminal) Loop() error {
 					case reqPreviewRefresh:
 						t.printPreview()
 					case reqPreviewDelayed:
-						t.previewer.version = value.(int64)
+						if version := value.(int64); t.previewer.version != version {
+							t.previewer.version = version
+							t.previewer.pending = true
+						}
 						t.printPreviewDelayed()
 					case reqPrintQuery:
 						exit(func() int {
@@ -6959,6 +7207,13 @@ func (t *Terminal) Loop() error {
 			}
 		}
 	}
+	resumeList := func() {
+		if !t.listHeld() {
+			// The rest of this binding runs before the redraw.
+			t.vset(t.cy)
+			req(reqList)
+		}
+	}
 
 	// The main event loop
 	for loopIndex := int64(0); looping; loopIndex++ {
@@ -7042,8 +7297,8 @@ func (t *Terminal) Loop() error {
 		}
 
 		t.mutex.Lock()
-		// Ignore --expect keys while wait-blocked like the rest of the input
-		if !t.wait.blocked {
+		// Ignore --expect keys while wait or tracking blocks input.
+		if !t.wait.blocked && !t.trackBlocked {
 			for key, ret := range t.expect {
 				if keyMatch(key, event) {
 					t.pressed = ret
@@ -7188,21 +7443,24 @@ func (t *Terminal) Loop() error {
 			// swallowed paste-end would leave t.pasting set forever).
 			passthrough := inBgCallback || a.t == actAsync ||
 				a.t == actBracketedPasteBegin || a.t == actBracketedPasteEnd
-			// When wait-blocked, only allow abort/cancel
-			if t.wait.blocked && !passthrough {
+			// Tracking also allows actions that disable it. If both blocks
+			// are active, abort/cancel releases only 'wait'.
+			untrack := a.t == actToggleTrack || a.t == actToggleTrackCurrent || a.t == actUntrackCurrent
+			if !passthrough && (t.wait.blocked || t.trackBlocked && !untrack) {
 				if a.t == actAbort || a.t == actCancel {
-					t.cancelWait()
+					if t.wait.blocked {
+						t.cancelWait()
+					} else {
+						t.unblockTrack()
+					}
 					req(reqPrompt, reqInfo)
+					resumeList()
 				}
 				return true
 			}
-			// When track-blocked, only allow abort/cancel and track-disabling actions
-			if t.trackBlocked && !passthrough && a.t != actToggleTrack && a.t != actToggleTrackCurrent && a.t != actUntrackCurrent {
-				if a.t == actAbort || a.t == actCancel {
-					t.unblockTrack()
-					req(reqPrompt, reqInfo)
-				}
-				return true
+			if untrack && t.trackBlocked {
+				t.unblockTrack()
+				resumeList()
 			}
 		Action:
 			switch a.t {
@@ -7220,13 +7478,13 @@ func (t *Terminal) Loop() error {
 				if valid {
 					// We do not remove temp files in this case
 					command, _ := t.replacePlaceholder(a.a, false, string(t.input), list)
-					t.tui.Close()
+					t.closeTui()
 					if t.history != nil {
 						t.history.append(string(t.input))
 					}
 
 					if len(t.proxyScript) > 0 {
-						data := strings.Join(append([]string{command}, t.environ()...), "\x00")
+						data := becomeRecords(command, t.environ())
 						os.WriteFile(t.proxyScript+becomeSuffix, []byte(data), 0o600)
 						req(reqBecome)
 					} else {
@@ -7824,6 +8082,14 @@ func (t *Terminal) Loop() error {
 				}
 			case actClearScreen:
 				req(reqFullRedraw)
+			case actToggleZoom:
+				if !t.fullscreen {
+					// Fires the resize event, like the floating pane case below
+					t.zoomed = !t.zoomed
+					req(reqResize)
+				} else if t.paneZoomer != nil {
+					go t.paneZoomer.toggle()
+				}
 			case actClearQuery:
 				t.input = []rune{}
 				t.cx = 0
@@ -7920,7 +8186,10 @@ func (t *Terminal) Loop() error {
 					break
 				}
 
-				// But in multi-line mode, we need to carefully limit the amount of
+				// Tracking can leave the offset outside the new list until redraw.
+				t.constrain()
+
+				// In multi-line mode, we need to carefully limit the amount of
 				// vertical movement so that items are not skipped. In order to do
 				// this, we calculate the minimum or maximum offset based on the
 				// direction of the movement and the number of lines of the items
@@ -8048,7 +8317,6 @@ func (t *Terminal) Loop() error {
 				case trackDisabled:
 					t.track = trackEnabled
 				}
-				t.unblockTrack()
 				req(reqPrompt, reqInfo)
 			case actToggleTrackCurrent:
 				if t.track.Current() {
@@ -8056,7 +8324,6 @@ func (t *Terminal) Loop() error {
 				} else if t.track.Disabled() {
 					t.track = trackCurrent(t.currentIndex())
 				}
-				t.unblockTrack()
 				req(reqPrompt, reqInfo)
 			case actShowHeader:
 				t.headerVisible = true
@@ -8120,7 +8387,6 @@ func (t *Terminal) Loop() error {
 				if t.track.Current() {
 					t.track = trackDisabled
 				}
-				t.unblockTrack()
 				req(reqPrompt, reqInfo)
 			case actSearch:
 				override := []rune(a.a)
@@ -8170,6 +8436,8 @@ func (t *Terminal) Loop() error {
 			case actSigStop:
 				p, err := os.FindProcess(os.Getpid())
 				if err == nil {
+					// The shell should print to the main screen
+					t.tui.Zoom(false)
 					t.tui.Clear()
 					t.tui.Pause(t.fullscreen)
 					notifyStop(p)
@@ -8523,6 +8791,7 @@ func (t *Terminal) Loop() error {
 					newCommand = &commandSpec{command, tempFiles}
 					reloadSync = a.t == actReloadSync
 					t.reading = true
+					t.readingSync = reloadSync
 
 					if len(t.idNth) > 0 {
 						t.trackSync = reloadSync

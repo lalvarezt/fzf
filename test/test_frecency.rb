@@ -87,6 +87,29 @@ class TestFrecency < TestInteractive
     end
   end
 
+  def test_normalized_query_records_original_item_after_wait
+    Dir.mktmpdir('fzf-frecency') do |dir|
+      database = "--frecency-file=#{dir}/history.gob"
+      nfc = 'über'
+      nfd = "u\u0308ber"
+      writelines([nfc, 'other'])
+      options = ['--frecency', database, "--query=#{nfc}", "--bind 'space:reload-sync(cat #{tempname})+wait+accept'"]
+      tmux.send_keys "cat #{tempname} | #{fzf(*options)}", :Enter
+
+      tmux.until { |lines| assert_equal 1, lines.match_count }
+
+      writelines(['other', nfd])
+      tmux.send_keys :Space
+
+      assert_equal nfd, fzf_output
+
+      writelines([nfc, nfd])
+      output = IO.popen("cat #{tempname} | #{fzf!('--frecency', database, "--filter=#{nfc}")}", &:read)
+
+      assert_equal [nfd, nfc], output.lines(chomp: true)
+    end
+  end
+
   def test_multi_accept_records_original_items
     Dir.mktmpdir('fzf-frecency') do |dir|
       database = "--frecency-file=#{dir}/history.gob"

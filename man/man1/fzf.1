@@ -21,7 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ..
-.TH fzf 1 "Nov 2026" "fzf 0.75.0" "fzf - a command-line fuzzy finder"
+.TH fzf 1 "Dec 2026" "fzf 0.76.0" "fzf - a command-line fuzzy finder"
 
 .SH NAME
 fzf - a command-line fuzzy finder
@@ -61,7 +61,10 @@ default, but it becomes case-sensitive if the query contains any uppercase
 letters.
 .TP
 .B "\-\-literal"
-Do not normalize latin script letters for matching.
+Do not normalize latin script letters for matching. By default, a query term
+that contains a precomposed character, such as \(:u or a Hangul syllable, also
+matches its decomposed form (NFD), and the other way around. A candidate that
+mixes both forms within the matched text may not match.
 .TP
 .BI "\-\-scheme=" SCHEME
 Choose scoring scheme tailored for different types of input.
@@ -505,6 +508,10 @@ Adaptive height has the following limitations:
 * fzf cannot start until the input ends or exceeds the height, so a stream
 that stays below it will delay the first render
 
+\fBtoggle\-zoom\fR action (\fIalt\-z\fR) switches between the given height and
+the full screen. The full screen view uses the alternate screen, so the content
+of the original screen is not changed.
+
 .TP
 .BI "\-\-min\-height=" "HEIGHT[+]"
 Minimum height when \fB\-\-height\fR is given as a percentage.
@@ -529,6 +536,9 @@ the \fB@fzf\-border\-label\fR option of the pane and sets its
 \fBpane\-border\-format\fR to read it back, so the label is displayed if
 \fBpane\-border\-status\fR is enabled in tmux. The title of the pane is left
 alone. On Zellij, the label is the name of the pane.
+
+On tmux 3.7 or above and on Zellij, \fBtoggle\-zoom\fR action (\fIalt\-z\fR)
+zooms the floating pane to the whole window, and back.
 
 fzf draws its own border instead when a border style is explicitly specified
 with \fB\-\-border\fR, so that it is the only border shown. \fBnone\fR and
@@ -919,6 +929,20 @@ e.g.
 A synonym for \fB\-\-info=hidden\fB
 
 .TP
+.BI "\-\-spinner=" "CHARS"
+Characters for the spinner animation shown while fzf is reading the input.
+Each character is a frame. Double\-width characters are allowed. An empty
+string hides the spinner, and the space reserved for it is used for the info.
+To hide the spinner but keep the space, use a single space.
+
+e.g.
+     \fBfzf \-\-spinner '🌑🌒🌓🌔🌕🌖🌗🌘'\fR
+
+.TP
+.B "\-\-no\-spinner"
+Do not display the spinner. A synonym for \fB\-\-spinner=''\fB
+
+.TP
 .BI "\-\-separator=" "STR"
 The given string will be repeated to form the horizontal separator on the info
 line (default: '─' or '\-' depending on \fB\-\-no\-unicode\fR).
@@ -1006,10 +1030,10 @@ Use it with caution as unquoted output can lead to broken commands.
 When using a field index expression, leading and trailing whitespace is stripped
 from the replacement string. To preserve the whitespace, use the \fBs\fR flag.
 
-A placeholder expression with \fBf\fR flag is replaced to the path of
-a temporary file that holds the evaluated list. This is useful when you
-pass a large number of items and the length of the evaluated string may
-exceed \fBARG_MAX\fR.
+A placeholder expression with the \fBf\fR flag expands to the quoted path of
+a temporary file that holds the evaluated list. This is useful when the list
+is large enough to exceed \fBARG_MAX\fR. The items in the file are unquoted.
+Add the \fBr\fR flag (e.g. \fB{+rf}\fR) for an unquoted path.
 
 e.g.
      \fB# See the sum of all the matched numbers
@@ -1962,7 +1986,8 @@ e.g.
 
 \fIresize\fR
 .RS
-Triggered when the terminal size is changed.
+Triggered when the terminal size is changed, or when \fBtoggle\-zoom\fR changes
+the height of fzf.
 
 e.g.
      \fBfzf \-\-bind 'resize:transform\-header:echo Resized: ${FZF_COLUMNS}x${FZF_LINES}'\fR
@@ -2252,6 +2277,7 @@ A key or an event can be bound to one or more of the following actions.
     \fBtoggle\-track\-current\fR         (toggle tracking of the current item)
     \fBtoggle\-wrap\fR
     \fBtoggle\-wrap\-word\fR             \fIctrl\-/\fR  \fIalt\-/\fR
+    \fBtoggle\-zoom\fR                  \fIalt\-z\fR
     \fBtoggle+down\fR                  \fIctrl\-i  (tab)\fR
     \fBtoggle+up\fR                    \fIbtab    (shift\-tab)\fR
     \fBtrack\-current\fR                (track the current item; automatically disabled if focus changes)
@@ -2446,6 +2472,19 @@ then moves the cursor to the best match in the complete result set.
 The initial loading of the input is also considered a search in progress, so
 \fBstart:wait\fR can be used to block until the input is fully loaded and
 searched.
+
+The list and the preview window are not updated while waiting, so that the
+results of the actions before \fBwait\fR are displayed together with the results
+of the actions after it. The info line is still updated. When the input is
+being streamed (the initial input, or \fBreload\fR), the list is still updated
+as items arrive.
+
+e.g.
+    \fB# Replace the list and the query, and move to the first match,
+    # in a single update. The current list is not shown filtered by
+    # '99' while the command is running.
+    seq 100 | fzf \-\-bind \\
+        'space:reload\-sync(seq 10000)+change\-query(99)+wait+first'\fR
 
 While waiting, user input is ignored, except for keys bound to \fBabort\fR or
 \fBcancel\fR (\fIctrl\-c\fR, \fIctrl\-g\fR, \fIctrl\-q\fR, and \fIesc\fR by

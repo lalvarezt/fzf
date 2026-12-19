@@ -20,6 +20,22 @@ import (
 
 const becomeSuffix = ".become"
 
+// The become file is the command and the environment, separated by NUL. A
+// NUL inside them would split a record, and exec(2) would reject it anyway.
+// An empty result fails the become
+func becomeRecords(command string, environ []string) string {
+	if strings.ContainsRune(command, 0) {
+		return ""
+	}
+	records := []string{command}
+	for _, env := range environ {
+		if !strings.ContainsRune(env, 0) {
+			records = append(records, env)
+		}
+	}
+	return strings.Join(records, "\x00")
+}
+
 // Withheld from the environment replay below, so an outer value cannot
 // override what the floating pane set
 const internalEnvPrefix = "__FZF_INTERNAL_"
@@ -87,6 +103,26 @@ func nativeLabelSetter() func(string) {
 	}
 	updater := &labelUpdater{set: set}
 	return updater.update
+}
+
+// Zooms the floating pane fzf runs in
+type paneZoomer interface {
+	toggle()
+	// Undoes what zooming changed outside the pane, before it closes
+	restore()
+}
+
+// nil if fzf does not run in a floating pane
+func newPaneZoomer() paneZoomer {
+	// Read both, so neither is left behind
+	tmuxPanes, zellijPane := takeEnv(tmuxZoomEnv), takeEnv(zellijZoomEnv)
+	if zoom := newTmuxZoom(tmuxPanes); zoom != nil {
+		return zoom
+	}
+	if zellijPane != "" {
+		return &zellijZoom{pane: zellijPane}
+	}
+	return nil
 }
 
 func popupArgStr(args []string, opts *Options) (string, string) {
